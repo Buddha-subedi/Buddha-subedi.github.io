@@ -572,6 +572,30 @@
 #researchViewerMedia video, #researchViewerMedia img { display: block; width: 100%; height: auto; max-height: calc(96vh - 65px); object-fit: contain; }
 #researchViewerClose { position: absolute; right: 12px; top: 6px; background: transparent; color: white; border: 1px solid #7890aa; border-radius: 5px; cursor: pointer; padding: 3px 12px; }
 @media(max-width:850px) { #home .hero-photo, #home .hero-initials { max-width: 150px; } }
+
+/* Data product showcase */
+.daac-banner{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;background:#10243d;color:#fff;padding:30px;border-radius:14px;margin-bottom:22px;align-items:center}.daac-banner h3{font-size:1.65rem;margin:8px 0}.daac-banner p{color:#c6d6e8}.daac-kicker{font-size:.75rem;letter-spacing:1.5px;color:#67e8f9;font-weight:800}.daac-link{display:inline-block;color:#a5f3fc;margin:8px 16px 0 0;font-weight:700}.daac-preview{background:#fff;color:#17263b;padding:22px;border-radius:10px;border-top:5px solid #2563eb}.daac-preview span,.daac-preview small{display:block;color:#64748b;font-size:.78rem}.daac-preview strong{display:block;font-size:1.25rem;margin-top:8px}.daac-preview p{color:#526277}.daac-preview small{margin-top:14px}.data-grid .product-card{justify-content:flex-start}.data-status{display:inline-block;color:#475569;background:#eef2f7;border-radius:5px;padding:4px 9px;font-size:.75rem;font-weight:700;margin-bottom:12px}.data-grid .buttons{margin-top:auto;padding-top:12px}.data-doc{border-top:1px solid #e2e8f0;margin-top:20px;padding-top:14px}.data-doc summary{cursor:pointer;font-weight:700;color:#1d4ed8}.data-doc p{font-size:.9rem}.data-grid h3{font-size:1.25rem}@media(max-width:850px){.daac-banner{grid-template-columns:1fr;padding:22px}}
+
+.algorithm-intro{margin-top:20px;padding:20px 24px;background:#fff;border:1px solid #e2e8f0;border-left:4px solid #2563eb;border-radius:10px}.algorithm-intro h3{margin:0 0 8px}.algorithm-intro p{margin:0 0 10px}.algorithm-intro a{font-weight:700}#gmi .daac-preview{margin-top:18px;background:#f5f8fc;border:1px solid #dbe5f1;border-top:4px solid #2563eb}#gmi .daac-preview p{margin:8px 0} 
+
+/* Compact data products layout */
+#products { padding-top: 16px; padding-bottom: 20px; }
+#products .section-heading { margin-bottom: 12px; }
+#products .section-heading::after { display: none; }
+#products .algorithm-intro { margin-top: 0; padding: 12px 18px; }
+#products .algorithm-intro h3 { margin-bottom: 4px; }
+#products .algorithm-intro p { margin-bottom: 4px; }
+#data { margin-top: 12px; }
+#data > h3 { margin: 0 0 10px; }
+#data .product-card { padding: 16px; }
+#data .product-card h3 { margin-bottom: 6px; }
+#data .product-card p { margin: 6px 0; }
+#data .data-status { margin-bottom: 6px; }
+#data .buttons { margin-top: 6px; padding-top: 0; }
+#data .daac-preview { margin-top: 10px; padding: 12px; }
+#data .daac-preview small { margin-top: 6px; }
+#data .data-doc { margin-top: 10px; padding-top: 8px; }
+#data .product-card .btn { margin-top: 4px; }
 </style>
 </head>
 <body>
@@ -913,62 +937,15 @@
 <section class="content-section" hidden="" id="products">
 <div class="container">
 <div class="section-heading">
-<h2>Research Products</h2>
-<p>Satellite data workflows and scientific software developed through my research.</p>
+<div class="algorithm-intro"><h3>TLP-R2S — Precipitation Retrieval Algorithm</h3><p>Our incremental learning framework links atmospheric reanalysis and radar observations to retrieve rainfall and snowfall from passive microwave satellite measurements. TLP-R2S provides the common algorithmic foundation for the GMI and SSMIS precipitation products.</p><a href="https://github.com/Buddha-subedi/PMWPrecip_TLP-R2S" target="_blank" rel="noopener noreferrer">Explore the TLP-R2S algorithm ↗</a></div>
 </div>
 <div class="product-group" id="data">
-<h3>Data</h3>
-<div class="grid">
-<article class="card product-card" id="gmi">
-<div>
-<h3>GMI — GPM Microwave Imager</h3>
-<p>
-                Passive microwave observations from the
-                Global Precipitation Measurement mission,
-                used in precipitation retrieval, multi-sensor
-                learning, and model validation.
-              </p>
-<p>
-                Research workflows include brightness
-                temperature processing, geolocation,
-                coincidence matching with reference
-                observations, and AI-based precipitation
-                retrieval.
-              </p>
-<span class="tag">GPM</span>
-<span class="tag">Microwave</span>
-<span class="tag">Rainfall</span>
-</div>
-<a class="btn" href="https://gpm.nasa.gov/missions/GPM/GMI" rel="noopener noreferrer" target="_blank">
-              GMI Mission Information
-            </a>
-</article>
-<article class="card product-card" id="ssmis">
-<div>
-<h3>SSMIS — Special Sensor Microwave Imager/Sounder</h3>
-<p>
-                Passive microwave radiometer observations
-                used for global rainfall and snowfall
-                retrieval, multi-sensor comparisons,
-                and machine learning model development.
-              </p>
-<p>
-                Research pipelines include SSMIS
-                brightness temperature preprocessing,
-                atmospheric reanalysis matching,
-                satellite coincidence analysis,
-                and precipitation retrieval.
-              </p>
-<span class="tag">SSMIS</span>
-<span class="tag">Snowfall</span>
-<span class="tag">Remote Sensing</span>
-</div>
-<a class="btn" href="#contact">
-              Dataset Access Inquiry
-            </a>
-</article>
-</div>
-</div>
+<h3>Satellite Precipitation Data Products</h3>
+
+<div class="grid data-grid">
+<article class="card product-card" id="gmi"><div><span class="data-status">NASA NSIDC DAAC · Version 1</span><h3>GMI — GPM Microwave Imager</h3><p>Satellite precipitation retrievals from the Global Precipitation Measurement mission using TLP-R2S. Research workflows include brightness temperature processing, geolocation and reference observation matching.</p><span class="tag">GPM</span><span class="tag">Passive Microwave</span><span class="tag">Rainfall &amp; Snowfall</span></div><div class="buttons"><a class="btn" href="https://gpm.nasa.gov/missions/GPM/GMI" target="_blank" rel="noopener noreferrer">Mission Information ↗</a><a class="btn" href="https://nsidc.org/data/nsidc-0804/versions/1" target="_blank" rel="noopener noreferrer">GMI Dataset Access ↗</a></div><aside class="daac-preview"><span>NASA Earthdata / NSIDC</span><strong>Data access portal</strong><p>Access the GMI precipitation product through NASA NSIDC DAAC.</p><a href="https://nsidc.org/data/nsidc-0804/versions/1" target="_blank" rel="noopener noreferrer">NSIDC-0804 · Version 1 ↗</a><small>Official dataset landing page · DOI: 10.5067/L4S3PU4C9XU7</small><p><a href="https://www.earthdata.nasa.gov/" target="_blank" rel="noopener noreferrer">NASA Earthdata ↗</a></p></aside><div class="data-doc"><h4 style="margin:0 0 8px">Official User Guide — Version 1</h4><p>NASA NSIDC DAAC documentation covering precipitation phase and rate, NetCDF-4 file structure, spatial and temporal coverage, processing methodology, and citation instructions.</p><a class="btn" href="https://nsidc.org/sites/default/files/documents/user-guide/nsidc-0804-v001-userguide.pdf" target="_blank" rel="noopener noreferrer">View Official User Guide (PDF) ↗</a></div></article>
+<article class="card product-card" id="ssmis"><div><span class="data-status">Data access inquiry</span><h3>SSMIS — Special Sensor Microwave Imager/Sounder</h3><p>Global rainfall and snowfall retrievals from SSMIS passive microwave observations using TLP-R2S. Research workflows include brightness temperature preprocessing, atmospheric reanalysis matching and satellite coincidence analysis.</p><span class="tag">SSMIS</span><span class="tag">Passive Microwave</span><span class="tag">Rainfall &amp; Snowfall</span></div><div class="buttons"><a class="btn" href="#contact">Dataset Access Inquiry</a></div><details class="data-doc"><summary>User documentation (preliminary)</summary><p><strong>Algorithm:</strong> TLP-R2S incremental learning.</p><p><strong>Input:</strong> SSMIS passive microwave brightness temperatures and associated geolocation.</p><p><strong>Output:</strong> Retrieved rainfall and snowfall. File specifications, units, coverage, quality flags and citation instructions will be provided with the official release.</p><a href="https://github.com/Buddha-subedi/TLP-R2S_Python_Package" target="_blank" rel="noopener noreferrer">Algorithm repository and usage information ↗</a></details></article>
+</div></div>
 <div class="product-group" id="packages">
 <h3>Packages</h3>
 <div class="card product-card" id="tlpr2s">
