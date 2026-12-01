@@ -529,6 +529,18 @@
 .home-video-caption { max-width: 840px; margin: 10px auto 0; color: #c4d3e5; font-size: .88rem; line-height: 1.5; text-align: center; }
 .home-video-caption strong { color: #e4effb; }
 .contact-details a { color: #67e8f9; overflow-wrap: anywhere; }
+
+/* Wider desktop layout and compact research animation */
+.container { width: 100%; max-width: 1800px; padding-inline: clamp(24px, 3vw, 54px); }
+.hero-grid { grid-template-columns: minmax(0, 1fr) minmax(230px, 300px); gap: clamp(24px, 4vw, 64px); }
+.hero p { max-width: 1050px; }
+.home-video { max-width: 100%; }
+.home-video video { width: min(100%, 760px); height: auto; max-height: none; }
+.home-video-caption { max-width: 760px; }
+@media (max-width: 850px) {
+  .container { padding-inline: 20px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 22px; }
+}
 </style>
 </head>
 <body>
@@ -588,11 +600,7 @@
           learning, super-resolved retrieval, inpainting, climate model downscaling, and nowcasting.
         </p>
 <p>
-          My work integrates generative AI, distributed training, 
-          high-performance computing, and satellite remote sensing.
-          I also develop open-source Python packages, including 
-          pmwDPR and pmwMRMS, for scalable and reproducible Earth 
-          observation workflows.
+          My work integrates generative AI, distributed training, high-performance computing, and satellite remote sensing to address large-scale Earth observation challenges. I also develop open-source Python packages, including pmwDPR and pmwMRMS, to enable scalable, automated, and reproducible multisatellite data processing and scientific machine learning workflows.
         </p>
 <div class="buttons">
 <a class="btn btn-primary" href="#about">Explore My Research</a>
