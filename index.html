@@ -553,6 +553,25 @@
 .home-results .home-video video { width: 100%; height: auto; max-height: none; object-fit: contain; }
 .home-results .home-video-caption { margin: 10px 0 0; font-size: .85rem; }
 @media(max-width:850px) { .home-results-grid { grid-template-columns: 1fr; } .research-empty { min-height: 180px; } }
+
+/* Compact introduction and expandable research media */
+#home { padding-top: 12px; padding-bottom: 20px; }
+#home .hero-grid { align-items: center; }
+#home .hero-photo, #home .hero-initials { max-width: 180px; }
+#home .portrait-quote { margin-top: 8px; padding-top: 8px; line-height: 1.4; }
+#home .portrait-quote::before { margin: -8px auto 6px; }
+#home .buttons { margin-top: 12px; }
+#home .hero p { margin: 7px 0; }
+#home .home-results { margin-top: 10px; }
+#home .home-results-grid { padding-top: 12px; gap: 14px; }
+#home .research-box { padding: 8px; }
+#home .research-box video, #home .research-box img { cursor: zoom-in; width: 100%; height: auto; object-fit: contain; }
+#researchViewer { width: 98vw; max-width: none; max-height: 96vh; padding: 42px 12px 12px; border: 1px solid #40546c; border-radius: 10px; background: #0b172a; color: white; overflow: auto; }
+#researchViewer::backdrop { background: rgba(0,0,0,.88); }
+#researchViewerMedia { display: flex; justify-content: center; }
+#researchViewerMedia video, #researchViewerMedia img { display: block; width: 100%; height: auto; max-height: calc(96vh - 65px); object-fit: contain; }
+#researchViewerClose { position: absolute; right: 12px; top: 6px; background: transparent; color: white; border: 1px solid #7890aa; border-radius: 5px; cursor: pointer; padding: 3px 12px; }
+@media(max-width:850px) { #home .hero-photo, #home .hero-initials { max-width: 150px; } }
 </style>
 </head>
 <body>
@@ -628,23 +647,12 @@
 <div class="container home-results">
   <div class="home-results-grid">
     <div class="research-box"><figure class="home-video">
-  <video id="reverseDiffusionVideo" autoplay muted loop playsinline preload="auto" tabindex="0" aria-label="Reverse diffusion animation. Click or press Space to pause or resume.">
+  <video id="reverseDiffusionVideo" autoplay muted loop playsinline preload="auto" tabindex="0" aria-label="Reverse diffusion animation. Click or press Enter to enlarge.">
     <source src="./reverse_diffusion_website.mp4" type="video/mp4">
     Your browser does not support HTML video.
   </video>
 <figcaption class="home-video-caption"><strong>Global precipitation generation using diffusion models.</strong> Global rainfall and snowfall fields generated from random noise through an iterative reverse diffusion process.</figcaption>
-<script>
-  (() => {
-    const video = document.getElementById('reverseDiffusionVideo');
-    video.controls = false;
-    video.removeAttribute('controls');
-    const toggle = () => video.paused ? video.play().catch(() => {}) : video.pause();
-    video.addEventListener('click', toggle);
-    video.addEventListener('keydown', event => {
-      if (event.key === ' ' || event.key === 'Enter') { event.preventDefault(); toggle(); }
-    });
-  })();
-</script>
+
 </figure></div>
     <div class="research-box research-empty"></div>
     <div class="research-box research-empty"></div>
@@ -1157,6 +1165,31 @@
     }
     window.addEventListener('hashchange', showPage);
     showPage();
+</script>
+<dialog id="researchViewer" aria-label="Expanded research visualization"><button id="researchViewerClose" type="button" aria-label="Close expanded view">Close ×</button><div id="researchViewerMedia"></div></dialog>
+<script>
+(() => {
+ const viewer = document.getElementById('researchViewer');
+ const host = document.getElementById('researchViewerMedia');
+ let original = null;
+ function expand(media) {
+   original = media;
+   const copy = media.cloneNode(true);
+   copy.removeAttribute('id'); copy.removeAttribute('tabindex');
+   if (media.tagName === 'VIDEO') {
+     copy.controls = false; copy.muted = true; copy.autoplay = true;
+     const time = media.currentTime; media.pause();
+     copy.addEventListener('loadedmetadata', () => { copy.currentTime = time; }, {once:true});
+   }
+   host.replaceChildren(copy); viewer.showModal();
+   if (copy.tagName === 'VIDEO') copy.play().catch(() => {});
+ }
+ document.querySelector('.home-results-grid').addEventListener('click', e => { const media = e.target.closest('video,img'); if(media) expand(media); });
+ document.querySelector('.home-results-grid').addEventListener('keydown', e => { if(e.target.matches('video,img') && ['Enter',' '].includes(e.key)) { e.preventDefault(); expand(e.target); } });
+ document.getElementById('researchViewerClose').addEventListener('click', () => viewer.close());
+ viewer.addEventListener('click', e => { if(e.target === viewer) viewer.close(); });
+ viewer.addEventListener('close', () => { const copy = host.querySelector('video'); if(copy) { copy.pause(); if(original && original.tagName === 'VIDEO') { original.currentTime = copy.currentTime; if(!document.getElementById('home').hidden) original.play().catch(() => {}); } } host.replaceChildren(); original?.focus(); original = null; });
+})();
 </script>
 </body>
 </html>
