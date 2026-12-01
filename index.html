@@ -516,13 +516,19 @@
 #home .hero h1 { margin-top: 6px; }
 #home .portrait-quote { margin-top: 12px; }
 .home-video { width: 100%; max-width: 1180px; margin: 12px auto 0; padding: 0 24px; display: flex; justify-content: center; }
-.home-video video { display: block; width: min(100%, 960px); height: auto; max-height: none; object-fit: contain; cursor: pointer; border-radius: 0; }
+.home-video video { display: block; width: min(100%, 840px); height: auto; max-height: none; object-fit: contain; cursor: pointer; border-radius: 0; }
 @media (max-width: 850px) {
   #home { padding-top: 12px; }
   #home .hero-grid { gap: 16px; }
   .home-video { padding: 0 12px; }
 }
 
+
+.home-video { flex-direction: column; align-items: center; }
+.home-video video { border-radius: 6px; }
+.home-video-caption { max-width: 840px; margin: 10px auto 0; color: #c4d3e5; font-size: .88rem; line-height: 1.5; text-align: center; }
+.home-video-caption strong { color: #e4effb; }
+.contact-details a { color: #67e8f9; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -599,11 +605,12 @@
 <div class="hero-initials">BS</div>
 <blockquote class="portrait-quote">“Your future is shaped by how effectively you turn your thoughts into action.”</blockquote></div>
 </div>
-<div class="home-video">
+<figure class="home-video">
   <video id="reverseDiffusionVideo" autoplay muted loop playsinline preload="auto" tabindex="0" aria-label="Reverse diffusion animation. Click or press Space to pause or resume.">
     <source src="./reverse_diffusion_website.mp4" type="video/mp4">
     Your browser does not support HTML video.
   </video>
+<figcaption class="home-video-caption"><strong>Global precipitation generation using diffusion models.</strong> Global rainfall and snowfall fields generated from random noise through an iterative reverse diffusion process.</figcaption>
 <script>
   (() => {
     const video = document.getElementById('reverseDiffusionVideo');
@@ -616,7 +623,7 @@
     });
   })();
 </script>
-</div>
+</figure>
 </section>
 <!-- ABOUT -->
 <section class="content-section" hidden="" id="about">
@@ -977,6 +984,7 @@
         scientific machine learning, generative AI,
         Earth observation, and AI research opportunities.
       </p>
+<p class="contact-details">Email: <a href="mailto:subedibuddha201529@gmail.com">subedibuddha201529@gmail.com</a><br>Phone: <a href="tel:+15184701931">+1 (518) 470-1931</a></p>
 <div class="buttons" style="justify-content:center">
 <a class="btn btn-primary" href="https://www.linkedin.com/in/buddha-subedi-95591323a" rel="noopener noreferrer" target="_blank">
           Connect on LinkedIn
