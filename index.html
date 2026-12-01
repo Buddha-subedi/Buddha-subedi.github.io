@@ -541,13 +541,25 @@
   .container { padding-inline: 20px; }
   .hero-grid { grid-template-columns: 1fr; gap: 22px; }
 }
+
+/* Homepage research showcase */
+.brand .brand-name { display: block; white-space: nowrap; color: white; }
+.brand .brand-name span { color: #67e8f9; }
+.home-results { margin-top: 22px; }
+.home-results-grid { border-top: 1px solid rgba(170,195,225,.35); padding-top: 20px; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; align-items: stretch; }
+.research-box { min-width: 0; border: 1px solid rgba(170,195,225,.22); border-radius: 9px; padding: 12px; background: rgba(255,255,255,.025); }
+.research-empty { min-height: 220px; }
+.home-results .home-video { margin: 0; padding: 0; width: 100%; max-width: none; }
+.home-results .home-video video { width: 100%; height: auto; max-height: none; object-fit: contain; }
+.home-results .home-video-caption { margin: 10px 0 0; font-size: .85rem; }
+@media(max-width:850px) { .home-results-grid { grid-template-columns: 1fr; } .research-empty { min-height: 180px; } }
 </style>
 </head>
 <body>
 <!-- NAVIGATION -->
 <header>
 <nav aria-label="Main navigation" class="container navbar">
-<a class="brand" href="#home">Buddha <span>Subedi</span><span class="home-label">Home Page</span></a>
+<a class="brand" href="#home"><span class="brand-name">Buddha <span>Subedi</span></span><span class="home-label">Home Page</span></a>
 <button aria-controls="navLinks" aria-expanded="false" class="menu-button" id="menuButton">
         ☰ Menu
       </button>
@@ -613,7 +625,9 @@
 <div class="hero-initials">BS</div>
 <blockquote class="portrait-quote">“Your future is shaped by how effectively you turn your thoughts into action.”</blockquote></div>
 </div>
-<figure class="home-video">
+<div class="container home-results">
+  <div class="home-results-grid">
+    <div class="research-box"><figure class="home-video">
   <video id="reverseDiffusionVideo" autoplay muted loop playsinline preload="auto" tabindex="0" aria-label="Reverse diffusion animation. Click or press Space to pause or resume.">
     <source src="./reverse_diffusion_website.mp4" type="video/mp4">
     Your browser does not support HTML video.
@@ -631,7 +645,11 @@
     });
   })();
 </script>
-</figure>
+</figure></div>
+    <div class="research-box research-empty"></div>
+    <div class="research-box research-empty"></div>
+  </div>
+</div>
 </section>
 <!-- ABOUT -->
 <section class="content-section" hidden="" id="about">
