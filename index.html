@@ -596,6 +596,11 @@
 #data .daac-preview small { margin-top: 6px; }
 #data .data-doc { margin-top: 10px; padding-top: 8px; }
 #data .product-card .btn { margin-top: 4px; }
+.project-card h3{margin:0 0 10px;line-height:1.35;min-height:2.7em}.project-card p{margin:12px 0 8px;line-height:1.55}.project-topics{font-size:.76rem;font-weight:700;color:var(--blue);margin-top:8px}
+</style>
+
+<style>
+.projects-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;max-width:1500px;margin:auto}.project-card{grid-column:span 2;padding:14px;overflow:hidden}.project-card video,.project-placeholder{width:100%;aspect-ratio:16/9;border-radius:8px;background:#0b172a;object-fit:contain;display:block}.project-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#c4d3e5}.project-placeholder span{font-size:32px;color:#67e8f9}.project-card h3{margin:12px 0 5px;font-size:1.08rem}.project-card p{margin:0;font-size:.9rem}@media(max-width:850px){.projects-grid{grid-template-columns:1fr}.project-card{grid-column:auto}}
 </style>
 </head>
 <body>
@@ -609,7 +614,7 @@
 <ul class="navlinks" id="navLinks">
 <li><a href="#about">About Me</a></li>
 <li><a href="#publications">Publications</a></li>
-<li><a href="#ongoing">Ongoing Work</a></li>
+<li><a href="#ongoing">Projects</a></li>
 <li class="has-dropdown">
 <button aria-expanded="false" class="dropdown-toggle">
             Products ▾
@@ -850,89 +855,7 @@
 </div>
 </section>
 <!-- ONGOING WORK -->
-<section class="content-section alternate" hidden="" id="ongoing">
-<div class="container">
-<div class="section-heading">
-<h2>Ongoing Work</h2>
-<p>Current research directions and experimental AI systems.</p>
-</div>
-<div class="grid">
-<article class="card">
-<h3>Global Precipitation Diffusion Models</h3>
-<p>
-            Developing conditional and unconditional
-            generative models for global rainfall and
-            snowfall fields using reanalysis variables,
-            geographic information, and atmospheric
-            predictors.
-          </p>
-<span class="tag">DDPM</span>
-<span class="tag">DDIM</span>
-<span class="tag">U-Net</span>
-</article>
-<article class="card">
-<h3>Graph Neural Network Weather Forecasting</h3>
-<p>
-            Investigating global spatiotemporal forecasting
-            with geographic graph representations,
-            CNN-based encoding and decoding, temporal
-            learning, and diffusion-based prediction.
-          </p>
-<span class="tag">GNN</span>
-<span class="tag">Forecasting</span>
-<span class="tag">Multi-GPU</span>
-</article>
-<article class="card">
-<h3>Satellite Precipitation Inpainting</h3>
-<p>
-            Reconstructing incomplete precipitation
-            observations from multiple passive microwave
-            sensors using conditional diffusion and
-            observation-constrained sampling.
-          </p>
-<span class="tag">RePaint</span>
-<span class="tag">Sensor Fusion</span>
-</article>
-<article class="card">
-<h3>High-Resolution Global Snowfall Retrieval</h3>
-<p>
-            Exploring sparse-supervision strategies
-            that connect CloudSat radar observations,
-            passive microwave measurements, and
-            atmospheric reanalysis to estimate
-            high-resolution snowfall.
-          </p>
-<span class="tag">CloudSat</span>
-<span class="tag">SSMIS</span>
-<span class="tag">Sparse Learning</span>
-</article>
-<article class="card">
-<h3>Continuous Space-Time Precipitation Modeling</h3>
-<p>
-            Investigating models that estimate precipitation
-            at arbitrary locations and time intervals,
-            with the goal of improving spatial and temporal
-            resolution from heterogeneous observations.
-          </p>
-<span class="tag">Spatiotemporal AI</span>
-<span class="tag">Super-resolution</span>
-</article>
-<article class="card">
-<h3>Scalable Scientific AI Infrastructure</h3>
-<p>
-            Building data preparation, model training,
-            inference, and validation workflows for
-            large geospatial datasets using GPU clusters,
-            distributed training, and reproducible
-            scientific software.
-          </p>
-<span class="tag">PyTorch DDP</span>
-<span class="tag">SLURM</span>
-<span class="tag">HPC</span>
-</article>
-</div>
-</div>
-</section>
+<section class="content-section alternate" hidden="" id="ongoing"><div class="container"><div class="section-heading"><h2>Projects</h2><p>Research projects and scientific video demonstrations.</p></div><div class="projects-grid"><article class="card project-card"><h3>TLP-R2S</h3><div class="project-placeholder" data-video="tlpr2s.mp4"><span aria-hidden="true">▶</span><small>Video coming soon</small></div><p>An incremental learning framework that connects atmospheric reanalysis and radar observations to retrieve global rainfall and snowfall from passive microwave satellite measurements.</p><div class="project-topics">Incremental Learning · Earth Observation</div></article><article class="card project-card"><h3>DREAM</h3><div class="project-placeholder" data-video="dream.mp4"><span aria-hidden="true">▶</span><small>Video coming soon</small></div><p>An attention-based conditional diffusion model for stochastic rainfall super-resolution, designed to recover fine-scale precipitation structures and represent retrieval uncertainty.</p><div class="project-topics">Generative AI · Super-resolution</div></article><article class="card project-card"><h3>Global Precipitation Generation &amp; Reconstruction</h3><video controls playsinline preload="metadata"><source src="./reverse_diffusion_website.mp4" type="video/mp4"></video><p>Diffusion-based generation of global rainfall and snowfall fields, with atmospheric conditioning and reconstruction of missing satellite observations.</p><div class="project-topics">Diffusion Models · Inpainting</div></article><article class="card project-card"><h3>Physics-Guided Global Precipitation Forecasting</h3><div class="project-placeholder" data-video="physics_forecasting.mp4"><span aria-hidden="true">▶</span><small>Video coming soon</small></div><p>Research on combining physical knowledge and spatiotemporal learning to forecast global rainfall and snowfall and capture evolving precipitation patterns.</p><div class="project-topics">Physics-guided AI · Forecasting</div></article><article class="card project-card"><h3>Climate Model Downscaling</h3><div class="project-placeholder" data-video="climate_downscaling.mp4"><span aria-hidden="true">▶</span><small>Video coming soon</small></div><p>Exploring AI-based methods to translate coarse-resolution climate model outputs into finer-scale precipitation fields while preserving physically meaningful spatial patterns.</p><div class="project-topics">Climate AI · Downscaling</div></article><article class="card project-card"><h3>Scalable AI &amp; Distributed Learning</h3><div class="project-placeholder" data-video="distributed_learning.mp4"><span aria-hidden="true">▶</span><small>Video coming soon</small></div><p>Developing efficient scientific AI workflows using multi-GPU distributed training, mixed precision and high-performance computing for large-scale geospatial models.</p><div class="project-topics">Distributed Training · HPC</div></article></div></div></section>
 <!-- PRODUCTS -->
 <section class="content-section" hidden="" id="products">
 <div class="container">
