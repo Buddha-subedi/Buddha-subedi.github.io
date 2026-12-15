@@ -738,6 +738,44 @@ body:has(#home:not([hidden])) {background:linear-gradient(125deg,#0b172a,#152b45
  #home > .hero-grid { align-self:start; }
 }
 </style>
+<style>
+.ai-coursework{margin-top:17px;padding:10px 14px;border:1px solid rgba(170,195,225,.23);border-radius:8px;background:rgba(255,255,255,.025)}
+.course-heading{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#67e8f9;font-size:.72rem;font-weight:800;letter-spacing:1px}
+.course-heading a{color:#a5f3fc;font-size:.72rem;letter-spacing:0;font-weight:500}
+.course-columns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.course-columns>div+div{border-left:1px solid #40546c;padding-left:14px}
+.course-columns strong,.course-columns span{display:block;font-size:.8rem;line-height:1.45}.course-columns strong{color:#e5effb}.course-columns span{color:#bbcadc}
+.knowledge-quote{display:flex;align-items:center;gap:9px;margin-top:12px;overflow:hidden;color:#dce7f3;font:italic .95rem/1.5 Georgia,serif;min-height:32px}
+.quote-mark{color:#67e8f9;font-size:2rem;line-height:1;flex-shrink:0}.quote-motion{animation:knowledgeSlide 1.8s ease-out both}
+@keyframes knowledgeSlide{from{transform:translateX(65px);opacity:0}to{transform:translateX(0);opacity:1}}
+@media(max-width:550px){.course-columns{grid-template-columns:1fr}.course-columns>div+div{border-left:0;padding-left:0;border-top:1px solid #40546c;padding-top:6px}}
+@media(prefers-reduced-motion:reduce){.quote-motion{animation:none}}
+</style>
+<style>
+.ai-coursework{margin-top:10px;padding:7px 11px}.course-heading{font-size:.85rem;letter-spacing:0}.course-columns{margin-top:4px;gap:8px}.knowledge-quote{margin-top:7px;min-height:24px;color:#4ade80;font-size:.88rem}.quote-mark{color:#4ade80;font-size:1.5rem}
+@media(min-width:851px){#home:not([hidden]){grid-template-rows:430px auto;align-content:start}#ask-buddha{height:430px;min-height:430px;max-height:430px}#home > .hero-grid{max-height:430px;overflow:auto;scrollbar-width:thin}#ask-buddha.collapsed{height:430px;min-height:430px}}
+</style>
+<style>
+/* Keep the original chat height and use remaining viewport space for research cards. */
+@media(min-width:851px){
+#home:not([hidden]){flex:1 0 auto;grid-template-rows:430px minmax(min-content,1fr);align-content:stretch;padding-bottom:12px;}
+#home > .home-results{display:flex;flex-direction:column;min-height:0;}
+#home .home-results-grid{flex:1;align-items:stretch;}
+#home .research-box{height:100%;}
+}
+</style>
+<style>
+#home .ai-coursework{padding:6px 9px;margin-top:8px}.course-columns{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 12px}.course-columns .course-item{display:flex;justify-content:space-between;align-items:baseline;gap:5px;border:0;padding:0;min-width:0}.course-item span{font-size:.72rem;line-height:1.25}.course-item b{font-size:.69rem;color:#a5f3fc;white-space:nowrap}.knowledge-quote,.quote-mark{color:#4ade80}.knowledge-quote{margin-top:5px}@media(max-width:1050px){.course-columns{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:550px){.course-columns{grid-template-columns:1fr}}@media(min-width:851px){#home:not([hidden]){grid-template-rows:minmax(430px,auto) minmax(min-content,1fr)}#home > .hero-grid{max-height:none;overflow:visible}}
+</style><style>
+.course-bullets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:18px;row-gap:3px;margin:5px 0 0;padding:0 0 0 15px;list-style:disc;color:#dbe7f4;font-size:.79rem;line-height:1.35}.course-bullets li{padding-right:4px}.course-bullets li::marker{color:#67e8f9}.course-bullets span{color:#a5f3fc;white-space:nowrap;font-weight:600}.knowledge-quote,.quote-mark{color:#4ade80!important}@media(max-width:1100px){.course-bullets{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:550px){.course-bullets{grid-template-columns:1fr}}
+</style><style>
+/* Align chat bottom with the green quote without enlarging the introduction row. */
+@media(min-width:851px){
+#ask-buddha:not(.collapsed){height:auto;min-height:480px;max-height:none;align-self:stretch;}
+#ask-buddha:not(.collapsed) .agent-shell{height:auto;inset:0;}
+#home:not([hidden]){grid-template-rows:minmax(480px,auto) minmax(min-content,1fr);}
+}
+</style>
 </head>
 <body>
 <!-- NAVIGATION -->
@@ -805,6 +843,11 @@ body:has(#home:not([hidden])) {background:linear-gradient(125deg,#0b172a,#152b45
 <a class="btn btn-outline" href="https://www.youtube.com/@techiebud1829" rel="noopener noreferrer" target="_blank">YouTube</a>
 <a class="btn btn-outline" href="./CV.pdf" target="_blank" rel="noopener noreferrer">CV</a>
 <a class="btn btn-outline" href="./Transcript.pdf" target="_blank" rel="noopener noreferrer">Transcripts</a></div>
+<section class="ai-coursework" aria-label="AI and machine learning coursework">
+  <div class="course-heading">Relevant Courses <a href="./Transcript.pdf" target="_blank" rel="noopener">View transcript ↗</a></div>
+  <ul class="course-bullets"><li>Deep Learning <span>(A)</span></li><li>Data Mining <span>(A)</span></li><li>Applied Linear Algebra <span>(A)</span></li><li>Mathematics of Data Analysis I <span>(A)</span></li><li>Computer Vision <span>(A−)</span></li><li>Advanced Signal Processing <span>(A−)</span></li><li>Remote Sensing of Environment &amp; Water <span>(A)</span></li><li>Parallel Computing <span>(Audited)</span></li><li>Stochastic Processes <span>(Audited)</span></li><li>Nonparametric Methods <span>(Audited)</span></li><li>Optimal Control &amp; Reinforcement Learning <span>(Audited)</span></li><li>Cloud Computing <span>(A)</span></li></ul></section>
+<div class="knowledge-quote"><span class="quote-mark" aria-hidden="true">“</span><span class="quote-motion">The true value of knowledge lies not in what we know, but in how we use it to contribute to the community.</span></div>
+
 </div>
 
 </div>
@@ -1214,5 +1257,24 @@ body:has(#home:not([hidden])) {background:linear-gradient(125deg,#0b172a,#152b45
  viewer.addEventListener('close', () => { const copy = host.querySelector('video'); if(copy) { copy.pause(); if(original && original.tagName === 'VIDEO') { original.currentTime = copy.currentTime; if(!document.getElementById('home').hidden) original.play().catch(() => {}); } } host.replaceChildren(); original?.focus(); original = null; });
 })();
 </script>
-<script>(()=>{const form=document.getElementById('agentForm'),input=document.getElementById('agentInput'),log=document.getElementById('agentLog'),send=form.querySelector('button');let history=[];const add=(t,u=false)=>{let d=document.createElement('div');d.className='agent-msg'+(u?' user':'');d.textContent=t;log.append(d);log.scrollTop=log.scrollHeight;return d};async function ask(q){if(!q.trim()||send.disabled)return;add(q,true);input.value='';send.disabled=true;let pending=add('Searching public profile…');try{let r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,history:history.slice(-8)})});if(!r.ok)throw Error();let data=await r.json();pending.textContent=data.answer;history.push({role:'user',content:q},{role:'assistant',content:data.answer})}catch(e){pending.textContent='The AI service is not connected or is temporarily unavailable. Please explore the About Me, Publications, Projects or Contact tabs.'}finally{send.disabled=false;log.scrollTop=log.scrollHeight;input.focus()}}form.addEventListener('submit',e=>{e.preventDefault();ask(input.value)});document.querySelectorAll('.agent-chips button').forEach(b=>b.addEventListener('click',()=>ask(b.textContent)));})();</script><script>(()=>{const panel=document.getElementById('ask-buddha'),toggle=document.getElementById('agentToggle');toggle.addEventListener('click',()=>{const closed=panel.classList.toggle('collapsed');toggle.textContent=closed?'+':'−';toggle.setAttribute('aria-expanded',String(!closed));toggle.setAttribute('aria-label',closed?'Expand chat':'Minimize chat');});})();</script></body>
+<script>
+(()=>{
+const form=document.getElementById('agentForm'),input=document.getElementById('agentInput'),log=document.getElementById('agentLog');
+if(!form||!input||!log)return;
+const add=(t,user=false)=>{const d=document.createElement('div');d.className='agent-msg'+(user?' user':'');d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;};
+const section=id=>{const el=document.getElementById(id);return el?Array.from(el.querySelectorAll('h3,p')).map(e=>e.textContent.trim()).filter(Boolean).slice(0,5).join('\n\n').slice(0,1100):'';};
+function local(q){const t=q.toLowerCase();
+if(/dream/.test(t))return 'DREAM is Buddha’s attention-based conditional diffusion model for stochastic passive microwave satellite rainfall retrieval. It combines a deterministic Res-UNet with diffusion-generated rainfall residuals.';
+if(/course|grade|transcript|gpa/.test(t))return 'Relevant coursework includes Deep Learning (A), Data Mining (A), Computer Vision (A−), Cloud Computing (A), Applied Linear Algebra (A), and audited courses in reinforcement learning and parallel computing. See the Relevant Courses section for the full list.';
+if(/publish|paper|publication/.test(t))return section('publications')||'See the Publications tab for Buddha’s research papers.';
+if(/collaborat|contact|email/.test(t))return 'Buddha welcomes research collaborations in generative AI, scientific machine learning and Earth observation. Visit the Contact tab to get in touch.';
+if(/package|pmwdpr|pmwmrms|github/.test(t))return 'Buddha develops pmwDPR and pmwMRMS, Python packages for collocating passive microwave satellite observations with radar precipitation data. See Products → Packages for links and documentation.';
+if(/research|project|diffusion|focus|work/.test(t))return 'Buddha researches physics-aware generative AI for Earth observation, including precipitation retrieval, diffusion models, inpainting, downscaling and forecasting.';
+if(/hello|^hi\b|^hey\b/.test(t))return 'Hello! Ask me about Buddha’s research, courses, publications, software packages or collaboration opportunities.';
+return 'I am Buddha’s website assistant. I can share information about his research, publications, coursework, software and contact details. Could you ask about one of these topics?';}
+function ask(q){q=String(q||'').trim();if(!q)return;add(q,true);input.value='';add(local(q));input.focus();}
+form.addEventListener('submit',e=>{e.preventDefault();ask(input.value);});
+document.querySelectorAll('.agent-chips button').forEach(b=>{b.type='button';b.addEventListener('click',()=>ask(b.textContent));});
+})();
+</script><script>(()=>{const panel=document.getElementById('ask-buddha'),toggle=document.getElementById('agentToggle');toggle.addEventListener('click',()=>{const closed=panel.classList.toggle('collapsed');toggle.textContent=closed?'+':'−';toggle.setAttribute('aria-expanded',String(!closed));toggle.setAttribute('aria-label',closed?'Expand chat':'Minimize chat');});})();</script></body>
 </html>
