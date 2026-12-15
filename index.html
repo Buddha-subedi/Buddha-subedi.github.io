@@ -776,6 +776,22 @@ body:has(#home:not([hidden])) {background:linear-gradient(125deg,#0b172a,#152b45
 #home:not([hidden]){grid-template-rows:minmax(480px,auto) minmax(min-content,1fr);}
 }
 </style>
+<style>
+#home .oss-summary{margin-top:7px;padding:6px 9px;border:1px solid rgba(170,195,225,.23);border-radius:8px;background:rgba(255,255,255,.025)}
+.oss-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;color:#67e8f9;font-size:.79rem;font-weight:750;line-height:1.25;margin-bottom:5px}.oss-heading small{font-size:.65rem;color:#a9bdd3;font-weight:400}.oss-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 12px}.oss-stat{min-width:0;display:flex;flex-direction:column;gap:3px}.oss-name{color:#e5effb;font-size:.75rem;font-weight:700;line-height:1.2}.oss-badges{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.oss-badges a{display:inline-flex;max-width:100%}.oss-badges img{display:block;height:18px;max-width:100%;object-fit:contain}.oss-stat+.oss-stat{border-left:1px solid #40546c;padding-left:10px}@media(max-width:650px){.oss-grid{grid-template-columns:1fr}.oss-stat+.oss-stat{border-left:0;padding-left:0;border-top:1px solid #40546c;padding-top:5px}}
+</style>
+<style>
+#home .oss-name{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;line-height:1.25}
+#home .oss-icon{width:19px;height:19px;flex:0 0 19px;color:#67e8f9}
+#home .knowledge-quote{display:flex;justify-content:center;align-items:center;text-align:center;width:100%;margin:8px auto 0;padding:3px 6px;min-height:30px;font-size:clamp(.92rem,1.1vw,1.08rem);line-height:1.45;overflow:hidden}
+#home .quote-motion{display:inline-block;animation:buddhaQuoteReveal 1.8s cubic-bezier(.2,.7,.2,1) both}
+#home .quote-author{display:inline-block;white-space:nowrap;font-size:.88em;margin-left:5px;color:#a5e9b8;animation:buddhaQuoteReveal .9s .8s both}
+@keyframes buddhaQuoteReveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#home .quote-motion,#home .quote-author{animation:none}}
+</style>
+<style>
+#home .oss-name, #home .oss-name:visited, #home .oss-name:hover { color: darkorange; font-weight: 800; }
+</style>
 </head>
 <body>
 <!-- NAVIGATION -->
@@ -846,7 +862,8 @@ body:has(#home:not([hidden])) {background:linear-gradient(125deg,#0b172a,#152b45
 <section class="ai-coursework" aria-label="AI and machine learning coursework">
   <div class="course-heading">Relevant Courses <a href="./Transcript.pdf" target="_blank" rel="noopener">View transcript ↗</a></div>
   <ul class="course-bullets"><li>Deep Learning <span>(A)</span></li><li>Data Mining <span>(A)</span></li><li>Applied Linear Algebra <span>(A)</span></li><li>Mathematics of Data Analysis I <span>(A)</span></li><li>Computer Vision <span>(A−)</span></li><li>Advanced Signal Processing <span>(A−)</span></li><li>Remote Sensing of Environment &amp; Water <span>(A)</span></li><li>Parallel Computing <span>(Audited)</span></li><li>Stochastic Processes <span>(Audited)</span></li><li>Nonparametric Methods <span>(Audited)</span></li><li>Optimal Control &amp; Reinforcement Learning <span>(Audited)</span></li><li>Cloud Computing <span>(A)</span></li></ul></section>
-<div class="knowledge-quote"><span class="quote-mark" aria-hidden="true">“</span><span class="quote-motion">The true value of knowledge lies not in what we know, but in how we use it to contribute to the community.</span></div>
+<section class="oss-summary" aria-label="Open-source contributions"><div class="oss-heading">Open-source contributions <small>Automatically updated · PyPI &amp; GitHub</small></div><div class="oss-grid"><div class="oss-stat"><a class="oss-name" href="https://github.com/Buddha-subedi/TLP-R2S_Python_Package" target="_blank" rel="noopener noreferrer"><span>TLP-R2S</span></a><div class="oss-badges"><a href="https://pypistats.org/packages/tlpr2s" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/pypi/dm/tlpr2s?label=30d%20downloads&amp;color=167d92&amp;labelColor=24384e&amp;cacheSeconds=86400" alt="Monthly PyPI downloads for TLP-R2S" height="18" referrerpolicy="no-referrer"></a><a href="https://github.com/Buddha-subedi/TLP-R2S_Python_Package" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/github/stars/Buddha-subedi/TLP-R2S_Python_Package?label=stars&amp;color=167d92&amp;labelColor=24384e" alt="GitHub stars for TLP-R2S" height="18" referrerpolicy="no-referrer"></a></div></div><div class="oss-stat"><a class="oss-name" href="https://github.com/Buddha-subedi/pmwDPR_python_package" target="_blank" rel="noopener noreferrer"><span>pmwDPR</span></a><div class="oss-badges"><a href="https://pypistats.org/packages/pmwdpr" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/pypi/dm/pmwdpr?label=30d%20downloads&amp;color=167d92&amp;labelColor=24384e&amp;cacheSeconds=86400" alt="Monthly PyPI downloads for pmwDPR" height="18" referrerpolicy="no-referrer"></a><a href="https://github.com/Buddha-subedi/pmwDPR_python_package" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/github/stars/Buddha-subedi/pmwDPR_python_package?label=stars&amp;color=167d92&amp;labelColor=24384e" alt="GitHub stars for pmwDPR" height="18" referrerpolicy="no-referrer"></a></div></div><div class="oss-stat"><a class="oss-name" href="https://github.com/Buddha-subedi/pmwMRMS_python_package" target="_blank" rel="noopener noreferrer"><span>pmwMRMS</span></a><div class="oss-badges"><a href="https://pypistats.org/packages/pmwmrms" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/pypi/dm/pmwmrms?label=30d%20downloads&amp;color=167d92&amp;labelColor=24384e&amp;cacheSeconds=86400" alt="Monthly PyPI downloads for pmwMRMS" height="18" referrerpolicy="no-referrer"></a><a href="https://github.com/Buddha-subedi/pmwMRMS_python_package" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/github/stars/Buddha-subedi/pmwMRMS_python_package?label=stars&amp;color=167d92&amp;labelColor=24384e" alt="GitHub stars for pmwMRMS" height="18" referrerpolicy="no-referrer"></a></div></div></div></section>
+<div class="knowledge-quote"><span class="quote-motion">“Your aspirations set the direction, but your efforts determine the destination.” <span class="quote-author">— Buddha</span></span></div>
 
 </div>
 
