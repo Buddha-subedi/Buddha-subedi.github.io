@@ -1432,6 +1432,130 @@ html[data-theme="dark"] #home #ask-buddha .agent-chips button{background:#253954
 html[data-theme="dark"] #home #ask-buddha .agent-form button{background:#345e9a!important;color:#fff!important}
 html[data-theme="dark"] #home #ask-buddha .agent-response-links a{background:#2b4163!important;color:#cfe3ff!important;border-color:#597da9}
 </style>
+<style id="comfortable-size-and-muted-colors">
+/* Readable desktop sizing, still responsive; never hide overflow to force a one-screen fit. */
+@media(min-width:1100px){
+ html{font-size:clamp(16px,.92vw,17px)}
+ header .navbar{max-width:1690px;min-height:64px;padding-inline:28px}
+ #home:not([hidden]){max-width:1690px;grid-template-columns:minmax(0,1fr) minmax(320px,350px);gap:15px 24px;padding:18px 28px 18px}
+ body>section.content-section>.container,body>section.photographs>.container{max-width:1690px;padding-inline:30px}
+ body>section .section-heading h2{font-size:1.75rem}
+ body>section .section-heading p{font-size:.94rem}
+ #home h1{font-size:clamp(2.5rem,3.25vw,3.4rem)}
+ #home > .hero-grid p{font-size:.96rem;line-height:1.55}
+ #home .buttons .btn{font-size:.86rem;padding:8px 13px}
+ #home .course-bullets{font-size:.86rem;line-height:1.36}
+ #home .course-heading,#home .oss-heading{font-size:.91rem}
+ #home .oss-name{font-size:.87rem}
+ #home .knowledge-quote{font-size:.99rem}
+ #home #ask-buddha:not(.collapsed){min-height:clamp(380px,43vh,465px)}
+ #home #ask-buddha .agent-head h3{font-size:.95rem}
+ #home #ask-buddha .agent-msg{font-size:.9rem;line-height:1.5}
+ #home #ask-buddha .agent-chips button{font-size:.73rem;padding:5px 5px}
+ #home #ask-buddha .agent-form input{font-size:.85rem}
+ #home .home-video video{max-height:clamp(175px,25vh,285px)}
+ #home .home-video-title{font-size:.91rem}
+ #home .home-video-caption{font-size:.86rem}
+ #about .about-layout{max-width:1580px}
+ #about .story-content{padding:14px 19px!important}
+ #about .story-content h3{font-size:1.28rem}
+ #about .story-content p{font-size:.93rem;line-height:1.52}
+ #about .compact-story-details summary{font-size:.9rem}
+ #about .journey-tools b{font-size:.8rem}
+ #about .journey-extra a{font-size:.88rem}
+ #publications article.publication{padding:17px 20px}
+ #publications article.publication h3{font-size:1.23rem}
+ #publications article.publication p{font-size:.97rem;line-height:1.5}
+ #ongoing .projects-grid{max-width:1660px;gap:16px}
+ #ongoing .project-card{padding:12px}
+ #ongoing .project-card>h3{font-size:1.04rem;line-height:1.3;padding:8px 10px;min-height:3.0em}
+ #ongoing .project-card video,#ongoing .project-placeholder{height:clamp(150px,21vh,215px);max-height:215px;object-fit:contain}
+ #ongoing .project-placeholder small{font-size:.84rem}
+ #ongoing .project-card>p{font-size:.91rem;line-height:1.46;padding:9px 11px 5px}
+ #ongoing .project-card>.project-topics{font-size:.79rem;line-height:1.38;padding:3px 11px 9px}
+ #products .algorithm-intro p{font-size:.92rem;line-height:1.48}
+ #data .product-card,#packages .package-grid .product-card{padding:15px}
+ #data .product-card h3{font-size:1.13rem}
+ #data .product-card p,#packages .product-card p{font-size:.92rem;line-height:1.5}
+ #data .tag,#packages .tag{font-size:.78rem}
+ #data .data-status{font-size:.77rem}
+ #data .product-card a.btn,#packages .product-card a.btn{font-size:.86rem;padding:7px 10px}
+ #data .daac-preview small,#data .daac-preview span{font-size:.79rem}
+ #data .daac-preview a{font-size:.85rem}
+ #data .data-doc h4,#data .data-doc summary{font-size:.94rem}
+ #packages{max-width:1660px}
+ #packages .package-heading h2{font-size:1.7rem}
+ #packages .package-heading p{font-size:.94rem}
+ #photographs .photo-grid{gap:20px}
+}
+@media(min-width:1100px) and (max-height:800px){
+ #ongoing .project-card video,#ongoing .project-placeholder{height:clamp(130px,19vh,155px)}
+ #home .home-video video{max-height:clamp(145px,22vh,195px)}
+ #home #ask-buddha:not(.collapsed){min-height:345px}
+ #about .story-content{padding:11px 17px!important}
+}
+/* Muted, transparent-looking accents rather than strong or saturated fills. */
+html:not([data-theme="dark"]){
+ --ink:#26384a;--muted:#627283;--blue:#486d92;--cyan:#6c9297;--border:#dce3ea
+}
+html:not([data-theme="dark"]) body{background:#fcfdfe!important}
+html:not([data-theme="dark"]) body:has(#home:not([hidden])){background:#f8fafc!important}
+html:not([data-theme="dark"]) #home{background:transparent!important}
+html:not([data-theme="dark"]) #home h1{color:#26384e!important;-webkit-text-fill-color:#26384e!important}
+html:not([data-theme="dark"]) #home .eyebrow,html:not([data-theme="dark"]) #home .eyebrow .site-icon{color:#587895!important}
+html:not([data-theme="dark"]) header{border-bottom-color:#e1e6ec;box-shadow:0 2px 10px #26384a04}
+html:not([data-theme="dark"]) .brand .brand-name{color:#26384e!important}
+html:not([data-theme="dark"]) .brand .brand-name span{color:#587895!important}
+html:not([data-theme="dark"]) .navlinks a[aria-current="page"],html:not([data-theme="dark"]) .dropdown-toggle.active-tab{color:#486e89!important}
+html:not([data-theme="dark"]) :is(.section-heading h2,.section-heading h2 .site-icon){color:#344b61!important}
+html:not([data-theme="dark"]) .section-heading::after{background:#a1b7ce}
+html:not([data-theme="dark"]) .card,html:not([data-theme="dark"]) .story-content,html:not([data-theme="dark"]) #home .research-box,html:not([data-theme="dark"]) #home .ai-coursework,html:not([data-theme="dark"]) #home .oss-summary{box-shadow:0 3px 12px #26384a08}
+#home .ai-coursework{border-color:#a9bdcf!important}
+#home .oss-summary{border-color:#c8b89f!important}
+html:not([data-theme="dark"]) #home .course-heading,html:not([data-theme="dark"]) #home .course-heading .site-icon,html:not([data-theme="dark"]) #home .oss-heading,html:not([data-theme="dark"]) #home .oss-heading .site-icon{color:#486983!important}
+html:not([data-theme="dark"]) #home .oss-name,html:not([data-theme="dark"]) #home .oss-name:visited{color:#836d4c!important}
+html:not([data-theme="dark"]) #home .course-bullets span{color:#4b697e!important}
+html:not([data-theme="dark"]) #home .knowledge-quote{color:#586f79!important}
+html:not([data-theme="dark"]) a.btn,html:not([data-theme="dark"]) button.btn{background:#f2f5f8!important;color:#466480!important;border-color:#b7c7d5;box-shadow:none!important}
+html:not([data-theme="dark"]) a.btn-primary,html:not([data-theme="dark"]) #home .buttons .btn-primary{background:#496d90!important;color:#fff!important;border-color:#496d90!important;box-shadow:none!important}
+html:not([data-theme="dark"]) #home .buttons .btn-outline{background:#fff!important;color:#466480!important;border-color:#bccada!important;box-shadow:none!important}
+html:not([data-theme="dark"]) .btn:hover{background:#e8eff5!important}
+html:not([data-theme="dark"]) a.btn-primary:hover,html:not([data-theme="dark"]) #home .buttons .btn-primary:hover{background:#3c5d7e!important}
+html:not([data-theme="dark"]) #home #ask-buddha .agent-shell{border-color:#a7bbc9;box-shadow:0 4px 16px #26384a0b}
+html:not([data-theme="dark"]) #home #ask-buddha .agent-head{background:#f3f6f9!important;border-bottom-color:#dce5ec}
+html:not([data-theme="dark"]) #home #ask-buddha .agent-head h3,html:not([data-theme="dark"]) #home #ask-buddha .agent-head .site-icon{color:#344b61!important}
+html:not([data-theme="dark"]) #home #ask-buddha .agent-msg:not(.user){background:#f5f7f9!important;color:#475a6d!important;box-shadow:inset 0 0 0 1px #e0e7ed}
+html:not([data-theme="dark"]) #home #ask-buddha .agent-msg.user{background:#eaf1f6!important;color:#476580!important;box-shadow:inset 0 0 0 1px #d0dce6}
+html:not([data-theme="dark"]) #home #ask-buddha .agent-chips button{background:#f5f7fa!important;color:#506b84!important;border-color:#d1dce5}
+html:not([data-theme="dark"]) #home #ask-buddha .agent-form button{background:#496d90!important;color:#fff!important;box-shadow:none!important}
+html:not([data-theme="dark"]) #home #ask-buddha .agent-response-links a{background:#f0f4f8!important;color:#486b8a!important;border-color:#c1cfdb}
+#home .research-box:nth-child(1),#ongoing .project-card:nth-child(1){--video-fill:#f3f6fa;--video-ink:#43586e;--video-outline:#a7bbd0}
+#home .research-box:nth-child(2),#ongoing .project-card:nth-child(2){--video-fill:#faf7f1;--video-ink:#79674d;--video-outline:#c9b99e}
+#home .research-box:nth-child(3),#ongoing .project-card:nth-child(3){--video-fill:#f1f7f5;--video-ink:#486b65;--video-outline:#a4c0b8}
+#ongoing .project-card:nth-child(4){--video-fill:#f5f3f8;--video-ink:#675a79;--video-outline:#b9aec6}
+#ongoing .project-card:nth-child(5){--video-fill:#faf4f3;--video-ink:#7d6160;--video-outline:#cbb0ad}
+#ongoing .project-card:nth-child(6){--video-fill:#f4f7f1;--video-ink:#5e7155;--video-outline:#b5c3a9}
+html:not([data-theme="dark"]) #ongoing .project-card>h3,html:not([data-theme="dark"]) #home .home-video-title{color:#354b60!important}
+html:not([data-theme="dark"]) #ongoing .project-card>p,html:not([data-theme="dark"]) #home .home-video-caption{color:#536575!important}
+html:not([data-theme="dark"]) #ongoing .project-card>.project-topics{color:#526779!important}
+#about .story-chapter:nth-child(1),#publications article.publication:nth-of-type(1){--individual-outline:#9fb5cc}
+#about .story-chapter:nth-child(2),#publications article.publication:nth-of-type(2){--individual-outline:#c3b497}
+#about .story-chapter:nth-child(3){--individual-outline:#9bbdb2}
+#about .story-track::after{background:#b2bfce}
+#packages #tlpr2s,#data #gmi{--resource-accent:#a2b8d0;--resource-ink:#486783;--resource-fill:#f1f5fa;--resource-hover:#e7eef6}
+#packages #pmwdpr,#data #ssmis{--resource-accent:#a2bfb7;--resource-ink:#4f7068;--resource-fill:#f1f7f5;--resource-hover:#e7f0ec}
+#packages #pmwmrms,#data #atms{--resource-accent:#c5b69a;--resource-ink:#7a674b;--resource-fill:#faf7f0;--resource-hover:#f3eee4}
+html:not([data-theme="dark"]) .photo-tile:nth-child(3n+1){outline-color:#a7bbd0}
+html:not([data-theme="dark"]) .photo-tile:nth-child(3n+2){outline-color:#c9b99e}
+html:not([data-theme="dark"]) .photo-tile:nth-child(3n){outline-color:#a4c0b8}
+/* In dark mode use subdued slate tints instead of adding opacity to text or media. */
+html[data-theme="dark"] #ongoing .project-card:nth-child(1),html[data-theme="dark"] #home .research-box:nth-child(1){--video-dark-fill:#263448;--video-dark-ink:#cbd9e8}
+html[data-theme="dark"] #ongoing .project-card:nth-child(2),html[data-theme="dark"] #home .research-box:nth-child(2){--video-dark-fill:#38352e;--video-dark-ink:#ddd4c5}
+html[data-theme="dark"] #ongoing .project-card:nth-child(3),html[data-theme="dark"] #home .research-box:nth-child(3){--video-dark-fill:#263b3a;--video-dark-ink:#cfdfdb}
+html[data-theme="dark"] #ongoing .project-card:nth-child(4){--video-dark-fill:#333143;--video-dark-ink:#dcd4e6}
+html[data-theme="dark"] #ongoing .project-card:nth-child(5){--video-dark-fill:#3b3032;--video-dark-ink:#e6d4d5}
+html[data-theme="dark"] #ongoing .project-card:nth-child(6){--video-dark-fill:#30392f;--video-dark-ink:#d6e1d0}
+</style>
 </head>
 <body>
 <!-- NAVIGATION -->
