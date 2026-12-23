@@ -1906,6 +1906,42 @@ html #home #ask-buddha .agent-response-links a:hover{background:#343b45!importan
 html #home #ask-buddha button:focus-visible{outline:2px solid #73a8ff;outline-offset:2px}
 </style>
 
+<style id="home-video-equal-width-fix">
+#home .home-results-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch!important}
+#home .home-results-grid > .research-box{
+ display:block!important;min-width:0!important;width:100%!important;max-width:none!important;
+ box-sizing:border-box!important;padding:8px!important;justify-self:stretch!important;
+}
+#home .home-results-grid > .research-box > figure.home-video{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+ grid-template-rows:minmax(3.5rem,auto) auto 1fr!important;
+ width:100%!important;min-width:100%!important;max-width:100%!important;height:100%;
+ margin:0!important;padding:0!important;box-sizing:border-box!important;gap:8px!important;
+ align-items:stretch!important;justify-items:stretch!important;
+}
+#home .home-results-grid .home-video-title,
+#home .home-results-grid .home-video-caption{
+ width:100%!important;max-width:none!important;min-width:0!important;
+ box-sizing:border-box!important;margin:0!important;height:auto!important;
+}
+#home .home-results-grid .home-video-caption{display:block!important;min-height:3.5rem;align-self:stretch!important;overflow-wrap:anywhere}
+#home .home-results-grid .video-window:not(.maximized){width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;box-sizing:border-box!important}
+#home .home-results-grid .video-window:not(.maximized) .video-window-media{
+ width:100%!important;min-width:0!important;aspect-ratio:16/9!important;min-height:200px;
+ position:relative;box-sizing:border-box!important;
+}
+#home .home-results-grid .video-window:not(.maximized) .video-window-media > :is(video,iframe){
+ position:absolute!important;inset:0!important;display:block!important;
+ width:100%!important;height:100%!important;min-width:0!important;max-width:none!important;
+ max-height:none!important;object-fit:contain!important;margin:0!important;
+}
+#home .home-results-grid .video-window.maximized .video-window-media{position:relative}
+#home .home-results-grid .video-window.maximized .video-window-media > :is(video,iframe){position:absolute;inset:0;width:100%!important;height:100%!important}
+@media(max-width:850px){
+ #home .home-results-grid{grid-template-columns:minmax(0,1fr)!important}
+ #home .home-results-grid > .research-box > figure.home-video{grid-template-rows:auto auto auto!important}
+}
+</style>
 </head>
 <body>
 <!-- NAVIGATION -->
@@ -1995,13 +2031,13 @@ html #home #ask-buddha button:focus-visible{outline:2px solid #73a8ff;outline-of
 </figure></div>
 <div class="research-box"><figure class="home-video">
 <h3 class="home-video-title">DREAM: Ensemble convergence and pixelwise uncertainty</h3>
-<div class="video-window"><div class="video-window-bar"><button type="button" data-window="min" aria-label="Minimize video" title="Minimize">−</button><button type="button" data-window="max" aria-label="Maximize video" title="Maximize">□</button><button type="button" data-window="close" aria-label="Close video" title="Close">×</button></div><div class="video-window-media"><iframe class="home-youtube" src="https://www.youtube.com/embed/4zy9AGsGKjA?playsinline=1&amp;rel=0" title="DREAM: Ensemble convergence and pixelwise uncertainty" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><button type="button" class="video-reopen" data-window="restore">Restore video</button></div>
+<div class="video-window"><div class="video-window-bar"><button type="button" data-window="min" aria-label="Minimize video" title="Minimize">−</button><button type="button" data-window="max" aria-label="Maximize video" title="Maximize">□</button><button type="button" data-window="close" aria-label="Close video" title="Close">×</button></div><div class="video-window-media"><video class="dream-native-video" data-native-src="./dream_ensemble.mp4" data-youtube-id="4zy9AGsGKjA" data-youtube-autoplay="true" aria-label="DREAM: Ensemble convergence and pixelwise uncertainty" controls muted autoplay loop playsinline preload="metadata"></video></div><button type="button" class="video-reopen" data-window="restore">Restore video</button></div>
 <figcaption class="home-video-caption">Impact of ensemble size on stochastic rainfall retrievals, ensemble standard deviation and CRPS. <a href="https://www.youtube.com/watch?v=4zy9AGsGKjA" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></figcaption>
 </figure></div>
 <div class="research-box"><figure class="home-video">
-<h3 class="home-video-title">DREAM: Research visualization</h3>
-<div class="video-window"><div class="video-window-bar"><button type="button" data-window="min" aria-label="Minimize video" title="Minimize">−</button><button type="button" data-window="max" aria-label="Maximize video" title="Maximize">□</button><button type="button" data-window="close" aria-label="Close video" title="Close">×</button></div><div class="video-window-media"><iframe class="home-youtube" src="https://www.youtube.com/embed/FgJG3gQLc0Y?playsinline=1&amp;rel=0" title="DREAM: Research visualization" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><button type="button" class="video-reopen" data-window="restore">Restore video</button></div>
-<figcaption class="home-video-caption">Explore the DREAM research video. <a href="https://www.youtube.com/watch?v=FgJG3gQLc0Y" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></figcaption>
+<h3 class="home-video-title">DREAM: Predicted-noise statistics across diffusion timesteps</h3>
+<div class="video-window"><div class="video-window-bar"><button type="button" data-window="min" aria-label="Minimize video" title="Minimize">−</button><button type="button" data-window="max" aria-label="Maximize video" title="Maximize">□</button><button type="button" data-window="close" aria-label="Close video" title="Close">×</button></div><div class="video-window-media"><video class="dream-native-video" data-native-src="./dream_predicted_noise.mp4" data-youtube-id="FgJG3gQLc0Y" data-youtube-autoplay="false" aria-label="DREAM: Predicted-noise statistics across diffusion timesteps" controls muted autoplay loop playsinline preload="metadata"></video></div><button type="button" class="video-reopen" data-window="restore">Restore video</button></div>
+<figcaption class="home-video-caption">Evolution of predicted-noise variance and probability distributions across 1,000 reverse diffusion timesteps. <a href="https://www.youtube.com/watch?v=FgJG3gQLc0Y" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></figcaption>
 </figure></div>
 </div>
 </div>
@@ -2313,6 +2349,53 @@ function restore(w){w.classList.remove('minimized','closed');const f=w.querySele
 function unmax(w){w.classList.remove('maximized');w.querySelector('[data-window=max]').textContent='□';}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-window]');if(!b)return;const w=b.closest('.video-window');if(!w)return;switch(b.dataset.window){case 'min':unmax(w);if(w.classList.contains('minimized'))restore(w);else{w.classList.remove('closed');w.classList.add('minimized');stop(w);}break;case 'max':if(w.classList.contains('maximized'))unmax(w);else{document.querySelectorAll('.video-window.maximized').forEach(unmax);restore(w);w.classList.add('maximized');b.textContent='❐';}break;case 'close':unmax(w);w.classList.remove('minimized');w.classList.add('closed');stop(w);break;case 'restore':restore(w);break;}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.video-window.maximized').forEach(unmax);});})();
+</script>
+<script id="dream-native-or-youtube">
+(()=>{
+ const home=document.getElementById('home');
+ const videos=home.querySelectorAll('video[data-native-src]');
+ for(const video of videos){
+  const media=video.parentElement;
+  const win=media.closest('.video-window');
+  const id=video.dataset.youtubeId;
+  const autoplay=video.dataset.youtubeAutoplay==='true';
+  const title=video.getAttribute('aria-label');
+  let fallbackUsed=false;
+  function fallback(){
+   if(fallbackUsed)return;
+   fallbackUsed=true;
+   const frame=document.createElement('iframe');
+   frame.className='home-youtube';frame.title=title;
+   frame.referrerPolicy='strict-origin-when-cross-origin';
+   frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+   frame.allowFullscreen=true;
+   const url=new URL('https://www.youtube.com/embed/'+id);
+   url.searchParams.set('playsinline','1');url.searchParams.set('rel','0');
+   url.searchParams.set('loop','1');url.searchParams.set('playlist',id);
+   // One YouTube player can autoplay, and only when visible. Native MP4s can both loop.
+   const load=(play)=>{
+    if(play){url.searchParams.set('autoplay','1');url.searchParams.set('mute','1');}
+    const src=url.href;
+    if(win.classList.contains('minimized')||win.classList.contains('closed'))frame.dataset.savedSrc=src;
+    else frame.src=src;
+   };
+   media.replaceChildren(frame);
+   if(autoplay && 'IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{
+      if(entries.some(e=>e.isIntersecting&&e.intersectionRatio>=0.55)){
+       observer.disconnect(); load(true);
+      }
+    },{threshold:0.55});
+    observer.observe(media);
+   }else load(false);
+  }
+  video.addEventListener('error',fallback,{once:true});
+  video.defaultMuted=true;video.muted=true;
+  video.src=video.dataset.nativeSrc;
+  video.load();
+  video.play().catch(()=>{});
+ }
+})();
 </script>
 </body>
 </html>
