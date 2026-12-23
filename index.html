@@ -1942,6 +1942,38 @@ html #home #ask-buddha button:focus-visible{outline:2px solid #73a8ff;outline-of
  #home .home-results-grid > .research-box > figure.home-video{grid-template-rows:auto auto auto!important}
 }
 </style>
+<style id="video-window-controls-v2">
+.video-window-slot{width:100%;min-width:0;box-sizing:border-box;align-self:start!important;}
+.video-window-slot-expanded{min-height:var(--window-reserved-height,0px);}
+:is(#home,#ongoing) .video-window-bar{position:relative!important;z-index:2;flex-shrink:0;min-height:32px;align-items:center;}
+:is(#home,#ongoing) .video-window-bar button{width:38px!important;height:30px!important;min-height:30px!important;display:grid!important;place-items:center;color:white!important;font-size:18px!important;line-height:1!important;padding:0!important;pointer-events:auto;touch-action:manipulation;}
+:is(#home,#ongoing) .video-window-bar button:focus-visible{outline:2px solid #9ec5ff;outline-offset:-3px;}
+:is(#home,#ongoing) .video-window:is(.minimized,.closed) .video-window-media{display:none!important;height:0!important;min-height:0!important;}
+:is(#home,#ongoing) .video-window.closed .video-window-bar{display:none!important;}
+:is(#home,#ongoing) .video-window:is(.minimized,.closed) .video-reopen{display:block!important;width:100%!important;height:auto!important;min-height:40px!important;padding:10px!important;background:#243246!important;color:#fff!important;border:0!important;cursor:pointer;}
+:is(#home,#ongoing) .video-window:not(.minimized):not(.closed) .video-reopen{display:none!important;}
+:is(#home,#ongoing) .video-window.maximized{
+ position:fixed!important;inset:2vh 2vw!important;width:96vw!important;height:96vh!important;
+ width:min(96vw,calc(96dvh * 16 / 9 + 80px))!important;height:96dvh!important;
+ min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+ margin:auto!important;padding:0!important;box-sizing:border-box!important;
+ display:flex!important;flex-direction:column!important;z-index:2147483647!important;
+ overflow:hidden!important;background:#101827!important;border:1px solid var(--video-outline,#9ab4d4)!important;
+ box-shadow:0 0 0 100vmax #000b!important;
+}
+:is(#home,#ongoing) .video-window.maximized .video-window-media{
+ flex:1 1 auto!important;position:relative!important;width:100%!important;height:auto!important;
+ min-height:0!important;max-height:none!important;aspect-ratio:auto!important;overflow:hidden!important;
+}
+:is(#home,#ongoing) .video-window.maximized .video-window-media > :is(video,iframe,.project-placeholder){
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ max-height:none!important;max-width:none!important;object-fit:contain!important;margin:0!important;
+}
+html.video-window-overlay-open,html.video-window-overlay-open body{overflow:hidden!important;}
+@media(max-width:600px){
+ :is(#home,#ongoing) .video-window.maximized{width:98vw!important;height:68dvh!important;inset:0!important;}
+}
+</style>
 </head>
 <body>
 <!-- NAVIGATION -->
@@ -2031,12 +2063,12 @@ html #home #ask-buddha button:focus-visible{outline:2px solid #73a8ff;outline-of
 </figure></div>
 <div class="research-box"><figure class="home-video">
 <h3 class="home-video-title">DREAM: Ensemble convergence and pixelwise uncertainty</h3>
-<div class="video-window"><div class="video-window-bar"><button type="button" data-window="min" aria-label="Minimize video" title="Minimize">−</button><button type="button" data-window="max" aria-label="Maximize video" title="Maximize">□</button><button type="button" data-window="close" aria-label="Close video" title="Close">×</button></div><div class="video-window-media"><video class="dream-native-video" data-native-src="./dream_ensemble.mp4" data-youtube-id="4zy9AGsGKjA" data-youtube-autoplay="true" aria-label="DREAM: Ensemble convergence and pixelwise uncertainty" controls muted autoplay loop playsinline preload="metadata"></video></div><button type="button" class="video-reopen" data-window="restore">Restore video</button></div>
+<div class="video-window"><div class="video-window-bar"><button type="button" data-window="min" aria-label="Minimize video" title="Minimize">−</button><button type="button" data-window="max" aria-label="Maximize video" title="Maximize">□</button><button type="button" data-window="close" aria-label="Close video" title="Close">×</button></div><div class="video-window-media"><video class="dream-native-video" data-native-src="./dream_ensemble.mp4" data-youtube-id="4zy9AGsGKjA" aria-label="DREAM: Ensemble convergence and pixelwise uncertainty" controls muted autoplay loop playsinline preload="metadata"></video></div><button type="button" class="video-reopen" data-window="restore">Restore video</button></div>
 <figcaption class="home-video-caption">Impact of ensemble size on stochastic rainfall retrievals, ensemble standard deviation and CRPS. <a href="https://www.youtube.com/watch?v=4zy9AGsGKjA" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></figcaption>
 </figure></div>
 <div class="research-box"><figure class="home-video">
 <h3 class="home-video-title">DREAM: Predicted-noise statistics across diffusion timesteps</h3>
-<div class="video-window"><div class="video-window-bar"><button type="button" data-window="min" aria-label="Minimize video" title="Minimize">−</button><button type="button" data-window="max" aria-label="Maximize video" title="Maximize">□</button><button type="button" data-window="close" aria-label="Close video" title="Close">×</button></div><div class="video-window-media"><video class="dream-native-video" data-native-src="./dream_predicted_noise.mp4" data-youtube-id="FgJG3gQLc0Y" data-youtube-autoplay="false" aria-label="DREAM: Predicted-noise statistics across diffusion timesteps" controls muted autoplay loop playsinline preload="metadata"></video></div><button type="button" class="video-reopen" data-window="restore">Restore video</button></div>
+<div class="video-window"><div class="video-window-bar"><button type="button" data-window="min" aria-label="Minimize video" title="Minimize">−</button><button type="button" data-window="max" aria-label="Maximize video" title="Maximize">□</button><button type="button" data-window="close" aria-label="Close video" title="Close">×</button></div><div class="video-window-media"><video class="dream-native-video" data-native-src="./dream_predicted_noise.mp4" data-youtube-id="FgJG3gQLc0Y" aria-label="DREAM: Predicted-noise statistics across diffusion timesteps" controls muted autoplay loop playsinline preload="metadata"></video></div><button type="button" class="video-reopen" data-window="restore">Restore video</button></div>
 <figcaption class="home-video-caption">Evolution of predicted-noise variance and probability distributions across 1,000 reverse diffusion timesteps. <a href="https://www.youtube.com/watch?v=FgJG3gQLc0Y" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></figcaption>
 </figure></div>
 </div>
@@ -2278,7 +2310,7 @@ html #home #ask-buddha button:focus-visible{outline:2px solid #73a8ff;outline-of
         }
       }
       const homeVideo = document.getElementById('reverseDiffusionVideo');
-      if (page.id === 'home') {
+      if (page.id === 'home' && !homeVideo.closest('.video-window')?.matches('.minimized,.closed')) {
         homeVideo.muted = true;
         homeVideo.play().catch(() => {});
       } else {
@@ -2342,59 +2374,174 @@ function ask(q){q=String(q||'').trim();if(!q)return;add(q,true);input.value='';a
 form.addEventListener('submit',e=>{e.preventDefault();ask(input.value);});
 document.querySelectorAll('.agent-chips button').forEach(b=>{b.type='button';b.addEventListener('click',()=>ask(b.textContent));});
 })();
-</script><script>(()=>{const panel=document.getElementById('ask-buddha'),toggle=document.getElementById('agentToggle');toggle.addEventListener('click',()=>{const closed=panel.classList.toggle('collapsed');toggle.textContent=closed?'+':'−';toggle.setAttribute('aria-expanded',String(!closed));toggle.setAttribute('aria-label',closed?'Expand chat':'Minimize chat');});})();</script><dialog id="manualPreview"><button aria-label="Close image" onclick="this.closest('dialog').close()">Close ×</button><img alt="Full manual cover" id="manualPreviewImage"/></dialog><script id="theme-switcher">(()=>{const root=document.documentElement,button=document.getElementById('themeToggle'),meta=document.querySelector('meta[name="theme-color"]');function apply(theme){root.dataset.theme=theme;const dark=theme==='dark';const label=dark?'Switch to light mode':'Switch to dark mode';button.setAttribute('aria-label',label);button.setAttribute('title',label);button.setAttribute('aria-pressed',String(dark));if(meta)meta.content=dark?'#111827':'#ffffff'}apply(root.dataset.theme||'light');button.addEventListener('click',()=>{const theme=root.dataset.theme==='dark'?'light':'dark';apply(theme);try{localStorage.setItem('portfolio-theme',theme)}catch(e){}})})();</script><script>
-(()=>{const grid=document.querySelector('.home-results-grid');
-function stop(w){const v=w.querySelector('video');if(v)v.pause();const f=w.querySelector('iframe');if(f&&f.getAttribute('src')){f.dataset.savedSrc=f.getAttribute('src');f.removeAttribute('src');}}
-function restore(w){w.classList.remove('minimized','closed');const f=w.querySelector('iframe');if(f&&f.dataset.savedSrc){f.src=f.dataset.savedSrc;delete f.dataset.savedSrc;}}
-function unmax(w){w.classList.remove('maximized');w.querySelector('[data-window=max]').textContent='□';}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-window]');if(!b)return;const w=b.closest('.video-window');if(!w)return;switch(b.dataset.window){case 'min':unmax(w);if(w.classList.contains('minimized'))restore(w);else{w.classList.remove('closed');w.classList.add('minimized');stop(w);}break;case 'max':if(w.classList.contains('maximized'))unmax(w);else{document.querySelectorAll('.video-window.maximized').forEach(unmax);restore(w);w.classList.add('maximized');b.textContent='❐';}break;case 'close':unmax(w);w.classList.remove('minimized');w.classList.add('closed');stop(w);break;case 'restore':restore(w);break;}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.video-window.maximized').forEach(unmax);});})();
+</script><script>(()=>{const panel=document.getElementById('ask-buddha'),toggle=document.getElementById('agentToggle');toggle.addEventListener('click',()=>{const closed=panel.classList.toggle('collapsed');toggle.textContent=closed?'+':'−';toggle.setAttribute('aria-expanded',String(!closed));toggle.setAttribute('aria-label',closed?'Expand chat':'Minimize chat');});})();</script><dialog id="manualPreview"><button aria-label="Close image" onclick="this.closest('dialog').close()">Close ×</button><img alt="Full manual cover" id="manualPreviewImage"/></dialog><script id="theme-switcher">(()=>{const root=document.documentElement,button=document.getElementById('themeToggle'),meta=document.querySelector('meta[name="theme-color"]');function apply(theme){root.dataset.theme=theme;const dark=theme==='dark';const label=dark?'Switch to light mode':'Switch to dark mode';button.setAttribute('aria-label',label);button.setAttribute('title',label);button.setAttribute('aria-pressed',String(dark));if(meta)meta.content=dark?'#111827':'#ffffff'}apply(root.dataset.theme||'light');button.addEventListener('click',()=>{const theme=root.dataset.theme==='dark'?'light':'dark';apply(theme);try{localStorage.setItem('portfolio-theme',theme)}catch(e){}})})();</script><script id="working-video-window-controls">
+(()=>{
+ const windows=[...document.querySelectorAll('.video-window')];
+ let expanded=null;
+ const collapsed=w=>w.classList.contains('minimized')||w.classList.contains('closed');
+ const get=(w,action)=>w.querySelector('[data-window="'+action+'"]');
+ function button(w,action,icon,label){
+  const b=get(w,action);b.textContent=icon;b.title=label;b.setAttribute('aria-label',label);
+ }
+ function sync(w){
+  const minimized=w.classList.contains('minimized'),closed=w.classList.contains('closed');
+  button(w,'min',minimized?'▴':'−',minimized?'Restore minimized video':'Minimize video');
+  button(w,'max',w===expanded?'❐':'□',w===expanded?'Restore normal size':'Maximize video');
+  get(w,'restore').textContent=closed?'Reopen video':'Restore video';
+  get(w,'min').setAttribute('aria-expanded',String(!minimized));
+  get(w,'max').setAttribute('aria-pressed',String(w===expanded));
+ }
+ function stop(w){
+  const v=w.querySelector('video');
+  if(v){v.pause(); v.dataset.wasAutoplay=v.autoplay?'1':'0';v.autoplay=false;}
+  const f=w.querySelector('iframe');
+  if(f){
+   const src=f.getAttribute('src');
+   if(src && src!=='about:blank'){f.dataset.savedSrc=src;f.src='about:blank';}
+  }
+ }
+ function resume(w){
+  w.classList.remove('minimized','closed');
+  const v=w.querySelector('video');
+  if(v){
+   if(v.dataset.wasAutoplay==='1')v.autoplay=true;
+   delete v.dataset.wasAutoplay;
+   v.play().catch(()=>{});
+  }
+  const f=w.querySelector('iframe');
+  if(f && f.dataset.savedSrc){f.src=f.dataset.savedSrc;delete f.dataset.savedSrc;}
+  sync(w);
+ }
+ function normal(){
+  if(!expanded)return;
+  const w=expanded;expanded=null;
+  if(w.hasAttribute('popover')){
+   try{w.hidePopover();}catch(e){}
+   w.removeAttribute('popover');
+  }
+  w.classList.remove('maximized');
+  w.parentElement.style.removeProperty('--window-reserved-height');
+  w.parentElement.classList.remove('video-window-slot-expanded');
+  document.documentElement.classList.remove('video-window-overlay-open');
+  sync(w);
+ }
+ function maximize(w){
+  if(expanded===w){normal();return;}
+  normal();
+  if(collapsed(w))resume(w);
+  const slot=w.parentElement;
+  slot.style.setProperty('--window-reserved-height',Math.ceil(w.getBoundingClientRect().height)+'px');
+  slot.classList.add('video-window-slot-expanded');
+  expanded=w;w.classList.add('maximized');
+  document.documentElement.classList.add('video-window-overlay-open');
+  // A manual popover uses the browser top layer, bypassing overflow and
+  // stacking contexts without moving or reloading the actual media element.
+  if(typeof w.showPopover==='function'){
+   try{w.setAttribute('popover','manual');w.showPopover();}
+   catch(e){w.removeAttribute('popover');}
+  }
+  sync(w);
+  get(w,'max').focus({preventScroll:true});
+ }
+ for(const w of windows){
+  const slot=document.createElement('div');
+  slot.className='video-window-slot';
+  w.before(slot);slot.append(w);
+  sync(w);
+  w.addEventListener('click',e=>{
+   const b=e.target.closest('button[data-window]');if(!b||!w.contains(b))return;
+   e.preventDefault();e.stopPropagation();
+   switch(b.dataset.window){
+    case 'min':
+     if(expanded===w)normal();
+     if(w.classList.contains('minimized'))resume(w);
+     else{w.classList.remove('closed');w.classList.add('minimized');stop(w);sync(w);}
+     break;
+    case 'max':maximize(w);break;
+    case 'close':
+     if(expanded===w)normal();
+     w.classList.remove('minimized');w.classList.add('closed');stop(w);sync(w);
+     get(w,'restore').focus({preventScroll:true});break;
+    case 'restore':resume(w);get(w,'max').focus({preventScroll:true});break;
+   }
+  });
+ }
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&expanded){e.preventDefault();normal();}
+ });
+ window.addEventListener('hashchange',normal);
+ // Pause late-loading native files when their window is already collapsed.
+ document.addEventListener('play',e=>{
+  const v=e.target,w=v.closest?.('.video-window');
+  if(w&&collapsed(w))v.pause();
+ },true);
+})();
 </script>
 <script id="dream-native-or-youtube">
 (()=>{
  const home=document.getElementById('home');
- const videos=home.querySelectorAll('video[data-native-src]');
- for(const video of videos){
-  const media=video.parentElement;
-  const win=media.closest('.video-window');
-  const id=video.dataset.youtubeId;
-  const autoplay=video.dataset.youtubeAutoplay==='true';
-  const title=video.getAttribute('aria-label');
-  let fallbackUsed=false;
-  function fallback(){
-   if(fallbackUsed)return;
-   fallbackUsed=true;
-   const frame=document.createElement('iframe');
-   frame.className='home-youtube';frame.title=title;
-   frame.referrerPolicy='strict-origin-when-cross-origin';
-   frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-   frame.allowFullscreen=true;
-   const url=new URL('https://www.youtube.com/embed/'+id);
-   url.searchParams.set('playsinline','1');url.searchParams.set('rel','0');
-   url.searchParams.set('loop','1');url.searchParams.set('playlist',id);
-   // One YouTube player can autoplay, and only when visible. Native MP4s can both loop.
-   const load=(play)=>{
-    if(play){url.searchParams.set('autoplay','1');url.searchParams.set('mute','1');}
-    const src=url.href;
-    if(win.classList.contains('minimized')||win.classList.contains('closed'))frame.dataset.savedSrc=src;
-    else frame.src=src;
-   };
-   media.replaceChildren(frame);
-   if(autoplay && 'IntersectionObserver' in window){
-    const observer=new IntersectionObserver(entries=>{
-      if(entries.some(e=>e.isIntersecting&&e.intersectionRatio>=0.55)){
-       observer.disconnect(); load(true);
-      }
-    },{threshold:0.55});
-    observer.observe(media);
-   }else load(false);
-  }
-  video.addEventListener('error',fallback,{once:true});
+ const videos=Array.from(home.querySelectorAll('video[data-native-src]'));
+ // Resolve the MP4 availability in parallel before assigning the one
+ // permitted automatic YouTube playback to the first missing MP4.
+ const results=videos.map(video=>new Promise(resolve=>{
+  let settled=false;
+  const finish=(native)=>{
+   if(settled)return;
+   settled=true; clearTimeout(timer); resolve({video,native});
+  };
+  const timer=setTimeout(()=>finish(false),15000);
+  video.addEventListener('loadedmetadata',()=>finish(true),{once:true});
+  video.addEventListener('error',()=>finish(false),{once:true});
   video.defaultMuted=true;video.muted=true;
   video.src=video.dataset.nativeSrc;
   video.load();
   video.play().catch(()=>{});
+ }));
+ function youtubeFallback(video,autoplay){
+  if(!video.isConnected)return;
+  const media=video.parentElement;
+  const win=media.closest('.video-window');
+  const id=video.dataset.youtubeId;
+  const frame=document.createElement('iframe');
+  frame.className='home-youtube';
+  frame.title=video.getAttribute('aria-label');
+  frame.referrerPolicy='strict-origin-when-cross-origin';
+  frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  frame.allowFullscreen=true;
+  const url=new URL('https://www.youtube.com/embed/'+id);
+  url.searchParams.set('playsinline','1');url.searchParams.set('rel','0');
+  url.searchParams.set('loop','1');url.searchParams.set('playlist',id);
+  const load=(play)=>{
+   if(play){url.searchParams.set('autoplay','1');url.searchParams.set('mute','1');}
+   const src=url.href;
+   if(win.classList.contains('minimized')||win.classList.contains('closed'))frame.dataset.savedSrc=src;
+   else frame.src=src;
+  };
+  video.pause();media.replaceChildren(frame);
+  if(autoplay && 'IntersectionObserver' in window){
+   const observer=new IntersectionObserver(entries=>{
+    if(entries.some(e=>e.isIntersecting&&e.intersectionRatio>=0.51)){
+     observer.disconnect();load(true);
+    }
+   },{threshold:0.51});
+   observer.observe(media);
+  }else load(false);
  }
+ Promise.all(results).then(entries=>{
+  let automaticYoutubeAssigned=false;
+  for(const {video,native} of entries){
+   if(!native){
+    youtubeFallback(video,!automaticYoutubeAssigned);
+    automaticYoutubeAssigned=true;
+   }else{
+    // Handle an MP4 that loaded metadata but later fails to decode/play.
+    video.addEventListener('error',()=>{
+     youtubeFallback(video,!automaticYoutubeAssigned);
+     automaticYoutubeAssigned=true;
+    },{once:true});
+   }
+  }
+ });
 })();
 </script>
 </body>
