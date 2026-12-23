@@ -1775,6 +1775,137 @@ html[data-theme="dark"] #packages a.package-doi:hover { background: #304c70; }
 }
 html[data-theme="dark"] #data .daac-preview .dataset-doi-link { color: #aad4ff !important; }
 </style>
+<style id="home-youtube-embeds">
+#home .home-youtube{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px;background:#0b172a;outline:1px solid var(--video-outline);outline-offset:-1px}
+#home .home-video-caption a{color:inherit;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+@media(min-width:851px){#home .home-youtube{max-height:clamp(145px,25vh,285px)}}
+</style>
+<style id="equal-video-windows">
+#home .home-results-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+#home .research-box{min-width:0;display:flex}
+#home .research-box .home-video{display:grid;grid-template-rows:3.5rem auto 1fr;align-items:start;justify-items:stretch;width:100%;min-width:0}
+#home .research-box .home-video-title{height:100%;display:flex;align-items:center;justify-content:center;margin:0}
+:is(#home,#ongoing) .video-window{width:100%;min-width:0;margin-top:8px;border:1px solid var(--video-outline);border-radius:8px;overflow:hidden;background:#101827}
+:is(#home,#ongoing) .video-window-bar{display:flex;justify-content:flex-end;background:#243246;padding:0 3px;gap:2px}
+:is(#home,#ongoing) .video-window-bar button{border:0;background:transparent;color:#fff;width:34px;height:29px;font:20px/1 Arial;cursor:pointer;border-radius:3px}
+:is(#home,#ongoing) .video-window-bar button:hover{background:#506079}:is(#home,#ongoing) .video-window-bar button[data-window=close]:hover{background:#c42b35}
+:is(#home,#ongoing) .video-window-media{aspect-ratio:16/9;width:100%;background:#000}
+:is(#home,#ongoing) .video-window-media :is(video,iframe){display:block;width:100%!important;height:100%!important;max-height:none!important;object-fit:contain;border:0;border-radius:0;outline:none}
+:is(#home,#ongoing) .video-reopen{display:none;color:white;background:#243246;border:0;padding:12px;cursor:pointer;width:100%}
+:is(#home,#ongoing) .video-window:is(.minimized,.closed) .video-window-media{display:none}
+:is(#home,#ongoing) .video-window:is(.minimized,.closed) .video-reopen{display:block}
+:is(#home,#ongoing) .video-window.maximized{position:fixed;inset:3vh 3vw;width:94vw;height:94vh;z-index:99999;display:flex;flex-direction:column;margin:0;box-shadow:0 0 0 100vmax #000b}
+:is(#home,#ongoing) .video-window.maximized .video-window-media{flex:1;min-height:0;aspect-ratio:auto}
+@media(max-width:850px){#home .home-results-grid{grid-template-columns:1fr}#home .research-box .home-video{grid-template-rows:auto auto 1fr}}
+
+#ongoing .video-window-media .project-placeholder{height:100%!important;max-height:none!important;width:100%;margin:0;border:0;border-radius:0;aspect-ratio:auto!important;}
+#ongoing .video-window-media video{height:100%!important;max-height:none!important;margin:0!important;}
+#ongoing .project-card{min-width:0;}
+</style>
+<style id="homepage-accent-and-conversation-refresh">
+/* A coordinated research portfolio palette; distinct outlines, quiet surfaces. */
+#home .home-intro-panel,
+#home .ai-coursework,
+#home .oss-summary {
+  border-style:solid!important;
+  border-width:1.5px!important;
+  border-left-width:4px!important;
+  border-radius:13px!important;
+}
+html #home .home-intro-panel{border-color:#8b80cf!important}
+html #home .ai-coursework{border-color:#d2a04e!important}
+html #home .oss-summary{border-color:#42a99a!important}
+html:not([data-theme="dark"]) body:has(#home:not([hidden])){
+  background:linear-gradient(145deg,#f3f5fc 0%,#f8fafc 54%,#eff8f6 100%)!important;
+}
+html:not([data-theme="dark"]) #home .home-intro-panel{
+  background:linear-gradient(118deg,#fff 70%,#f5f2ff)!important;
+  box-shadow:0 5px 20px #5142990d!important;
+}
+html:not([data-theme="dark"]) #home .home-intro-panel :is(.eyebrow,.eyebrow .site-icon){color:#6053a9!important}
+html:not([data-theme="dark"]) #home .home-intro-panel h1{
+  color:#26324c!important;-webkit-text-fill-color:#26324c!important;
+  font-family:inherit;font-weight:760;letter-spacing:-.045em;
+}
+html:not([data-theme="dark"]) #home .ai-coursework{
+ background:linear-gradient(120deg,#fff 80%,#fff8e9)!important;
+ box-shadow:0 4px 15px #a371200c!important;
+}
+html:not([data-theme="dark"]) #home .course-heading,
+html:not([data-theme="dark"]) #home .course-heading .site-icon{color:#8a5c19!important}
+html:not([data-theme="dark"]) #home .course-bullets li::marker{color:#b78230!important}
+html:not([data-theme="dark"]) #home .oss-summary{
+ background:linear-gradient(120deg,#fff 80%,#eefaf6)!important;
+ box-shadow:0 4px 15px #137b6a0c!important;
+}
+html:not([data-theme="dark"]) #home .oss-heading,
+html:not([data-theme="dark"]) #home .oss-heading .site-icon,
+html:not([data-theme="dark"]) #home .oss-name{color:#16776a!important}
+html[data-theme="dark"] #home .home-intro-panel{border-color:#a69be8!important}
+html[data-theme="dark"] #home .ai-coursework{border-color:#d3aa63!important}
+html[data-theme="dark"] #home .oss-summary{border-color:#62c6b3!important}
+html[data-theme="dark"] #home .course-heading{color:#f1ce91!important}
+html[data-theme="dark"] #home .oss-heading{color:#90e2d3!important}
+html[data-theme="dark"] #home .home-intro-panel .eyebrow{color:#c7bdfc!important}
+
+/* Original conversation panel, with familiar outgoing/incoming bubble colors. */
+html #home #ask-buddha .agent-shell{
+ border:1.5px solid #5792e9!important;border-radius:17px!important;
+ box-shadow:0 8px 26px #244f9320!important;
+}
+html:not([data-theme="dark"]) #home #ask-buddha .agent-shell{background:#fff!important}
+html:not([data-theme="dark"]) #home #ask-buddha .agent-head{
+ background:linear-gradient(105deg,#edf5ff,#f9fbff)!important;
+ border-bottom:1px solid #dbe7f8!important;
+}
+html:not([data-theme="dark"]) #home #ask-buddha .agent-head h3,
+html:not([data-theme="dark"]) #home #ask-buddha .agent-head .site-icon{color:#244f91!important}
+html #home #ask-buddha .agent-icon{border:2px solid #74a5ef!important;border-radius:50%!important}
+html #home #ask-buddha #agentToggle{color:#367fe5!important}
+html #home #ask-buddha .agent-log{gap:11px;padding:12px;scrollbar-width:thin;min-height:0}
+html:not([data-theme="dark"]) #home #ask-buddha .agent-msg:not(.user),
+html[data-theme="dark"] #home #ask-buddha .agent-msg:not(.user){
+ background:#555b65!important;color:#fff!important;
+ border:0!important;box-shadow:none!important;
+ border-radius:17px 17px 17px 5px!important;
+ align-self:flex-start!important;max-width:89%;
+}
+html:not([data-theme="dark"]) #home #ask-buddha .agent-msg.user,
+html[data-theme="dark"] #home #ask-buddha .agent-msg.user{
+ background:#075edb!important;color:#fff!important;
+ border:0!important;box-shadow:none!important;
+ border-radius:17px 17px 5px 17px!important;
+ align-self:flex-end!important;max-width:89%;
+}
+html #home #ask-buddha .agent-msg{padding:10px 12px;line-height:1.5;overflow-wrap:anywhere}
+html:not([data-theme="dark"]) #home #ask-buddha .agent-chips button{
+ background:#f3f7ff!important;color:#2058a5!important;border:1px solid #c9dafa!important;
+ border-radius:999px!important;
+}
+html[data-theme="dark"] #home #ask-buddha .agent-chips button{
+ background:#253a57!important;color:#d2e5ff!important;border-color:#486c9c!important;
+}
+html #home #ask-buddha .agent-chips button:hover{background:#dceaff!important;color:#1852a2!important}
+html:not([data-theme="dark"]) #home #ask-buddha .agent-form input{
+ background:#f2f5f9!important;border:1px solid #dce5f0!important;color:#24354b!important;
+}
+html[data-theme="dark"] #home #ask-buddha .agent-form input{background:#273445!important}
+html #home #ask-buddha .agent-form input{border-radius:999px!important;padding:10px 13px}
+html #home #ask-buddha .agent-form input:focus{outline:2px solid #82b1f8;outline-offset:1px}
+html:not([data-theme="dark"]) #home #ask-buddha .agent-form button,
+html[data-theme="dark"] #home #ask-buddha .agent-form button{
+ background:#075edb!important;color:white!important;border-radius:50%!important;
+ width:38px;height:38px;padding:0!important;flex:0 0 38px;
+ display:grid;place-items:center;align-self:center;box-shadow:none!important;
+}
+html:not([data-theme="dark"]) #home #ask-buddha .agent-response-links a,
+html[data-theme="dark"] #home #ask-buddha .agent-response-links a{
+ background:#414751!important;color:#fff!important;border-color:#9da7b5!important;
+}
+html #home #ask-buddha .agent-response-links a:hover{background:#343b45!important}
+html #home #ask-buddha button:focus-visible{outline:2px solid #73a8ff;outline-offset:2px}
+</style>
+
 </head>
 <body>
 <!-- NAVIGATION -->
@@ -1856,14 +1987,22 @@ html[data-theme="dark"] #data .daac-preview .dataset-doi-link { color: #aad4ff !
 <div class="home-results-grid">
 <div class="research-box"><figure class="home-video">
 <h3 class="home-video-title">Global precipitation generation using diffusion models.</h3>
-<video aria-label="Reverse diffusion animation. Click or press Enter to enlarge." autoplay="" id="reverseDiffusionVideo" loop="" muted="" playsinline="" preload="auto" tabindex="0">
+<div class="video-window"><div class="video-window-bar"><button type="button" data-window="min" aria-label="Minimize video" title="Minimize">−</button><button type="button" data-window="max" aria-label="Maximize video" title="Maximize">□</button><button type="button" data-window="close" aria-label="Close video" title="Close">×</button></div><div class="video-window-media"><video controls aria-label="Reverse diffusion animation" autoplay="" id="reverseDiffusionVideo" loop="" muted="" playsinline="" preload="auto" tabindex="0">
 <source src="./reverse_diffusion_website.mp4" type="video/mp4"/>
     Your browser does not support HTML video.
-  </video>
+  </video></div><button type="button" class="video-reopen" data-window="restore">Restore video</button></div>
 <figcaption class="home-video-caption">Global rainfall and snowfall fields generated from random noise through an iterative reverse diffusion process.</figcaption>
 </figure></div>
-<div class="research-box research-empty"></div>
-<div class="research-box research-empty"></div>
+<div class="research-box"><figure class="home-video">
+<h3 class="home-video-title">DREAM: Ensemble convergence and pixelwise uncertainty</h3>
+<div class="video-window"><div class="video-window-bar"><button type="button" data-window="min" aria-label="Minimize video" title="Minimize">−</button><button type="button" data-window="max" aria-label="Maximize video" title="Maximize">□</button><button type="button" data-window="close" aria-label="Close video" title="Close">×</button></div><div class="video-window-media"><iframe class="home-youtube" src="https://www.youtube.com/embed/4zy9AGsGKjA?playsinline=1&amp;rel=0" title="DREAM: Ensemble convergence and pixelwise uncertainty" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><button type="button" class="video-reopen" data-window="restore">Restore video</button></div>
+<figcaption class="home-video-caption">Impact of ensemble size on stochastic rainfall retrievals, ensemble standard deviation and CRPS. <a href="https://www.youtube.com/watch?v=4zy9AGsGKjA" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></figcaption>
+</figure></div>
+<div class="research-box"><figure class="home-video">
+<h3 class="home-video-title">DREAM: Research visualization</h3>
+<div class="video-window"><div class="video-window-bar"><button type="button" data-window="min" aria-label="Minimize video" title="Minimize">−</button><button type="button" data-window="max" aria-label="Maximize video" title="Maximize">□</button><button type="button" data-window="close" aria-label="Close video" title="Close">×</button></div><div class="video-window-media"><iframe class="home-youtube" src="https://www.youtube.com/embed/FgJG3gQLc0Y?playsinline=1&amp;rel=0" title="DREAM: Research visualization" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><button type="button" class="video-reopen" data-window="restore">Restore video</button></div>
+<figcaption class="home-video-caption">Explore the DREAM research video. <a href="https://www.youtube.com/watch?v=FgJG3gQLc0Y" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></figcaption>
+</figure></div>
 </div>
 </div>
 </section>
@@ -1913,7 +2052,7 @@ html[data-theme="dark"] #data .daac-preview .dataset-doi-link { color: #aad4ff !
 </div>
 </section>
 <!-- ONGOING WORK -->
-<section class="content-section alternate" hidden="" id="ongoing"><div class="container"><div class="section-heading"><h2><svg class="site-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h7l2 3h9v12H3Z"/></svg>Projects</h2><p>Research projects and scientific video demonstrations.</p></div><div class="projects-grid"><article class="card project-card"><h3><svg class="site-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18V5M9 3a3 3 0 0 0-3 3 4 4 0 0 0-2 7 4 4 0 0 0 4 6 4 4 0 0 0 4-2 4 4 0 0 0 4 2 4 4 0 0 0 4-6 4 4 0 0 0-2-7 3 3 0 0 0-6-1 3 3 0 0 0-3-2Z"/></svg>TLP-R2S</h3><div class="project-placeholder" data-video="tlpr2s.mp4"><span aria-hidden="true">▶</span><small>Video coming soon</small></div><p>An incremental learning framework that connects atmospheric reanalysis and radar observations to retrieve global rainfall and snowfall from passive microwave satellite measurements.</p><div class="project-topics">Incremental Learning · Earth Observation</div></article><article class="card project-card"><h3><svg class="site-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2ZM20 2v4m-2-2h4"/></svg>DREAM</h3><div class="project-placeholder" data-video="dream.mp4"><span aria-hidden="true">▶</span><small>Video coming soon</small></div><p>An attention-based conditional diffusion model for stochastic rainfall super-resolution, designed to recover fine-scale precipitation structures and represent retrieval uncertainty.</p><div class="project-topics">Generative AI · Super-resolution</div></article><article class="card project-card"><h3><svg class="site-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16a4 4 0 1 1 1-8 6 6 0 0 1 11 1 3.5 3.5 0 1 1 2 7H5Zm3 3-1 2m6-2-1 2m6-2-1 2"/></svg>Global Precipitation Generation &amp; Reconstruction</h3><video controls="" playsinline="" preload="metadata"><source src="./reverse_diffusion_website.mp4" type="video/mp4"/></video><p>Diffusion-based generation of global rainfall and snowfall fields, with atmospheric conditioning and reconstruction of missing satellite observations.</p><div class="project-topics">Diffusion Models · Inpainting</div></article><article class="card project-card"><h3><svg class="site-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M6 16l5-6 5 3 5-8m-5 0h5v5"/></svg>Physics-Guided Global Precipitation Forecasting</h3><div class="project-placeholder" data-video="physics_forecasting.mp4"><span aria-hidden="true">▶</span><small>Video coming soon</small></div><p>Research on combining physical knowledge and spatiotemporal learning to forecast global rainfall and snowfall and capture evolving precipitation patterns.</p><div class="project-topics">Physics-guided AI · Forecasting</div></article><article class="card project-card"><h3><svg class="site-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20M4 6.5h16M4 17.5h16"/></svg>Climate Model Downscaling</h3><div class="project-placeholder" data-video="climate_downscaling.mp4"><span aria-hidden="true">▶</span><small>Video coming soon</small></div><p>Exploring AI-based methods to translate coarse-resolution climate model outputs into finer-scale precipitation fields while preserving physically meaningful spatial patterns.</p><div class="project-topics">Climate AI · Downscaling</div></article><article class="card project-card"><h3><svg class="site-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 1v4m6-4v4M9 19v4m6-4v4M1 9h4m-4 6h4m14-6h4m-4 6h4"/></svg>Scalable AI &amp; Distributed Learning</h3><div class="project-placeholder" data-video="distributed_learning.mp4"><span aria-hidden="true">▶</span><small>Video coming soon</small></div><p>Developing efficient scientific AI workflows using multi-GPU distributed training, mixed precision and high-performance computing for large-scale geospatial models.</p><div class="project-topics">Distributed Training · HPC</div></article></div></div></section>
+<section class="content-section alternate" hidden="" id="ongoing"><div class="container"><div class="section-heading"><h2><svg class="site-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h7l2 3h9v12H3Z"/></svg>Projects</h2><p>Research projects and scientific video demonstrations.</p></div><div class="projects-grid"><article class="card project-card"><h3><svg class="site-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18V5M9 3a3 3 0 0 0-3 3 4 4 0 0 0-2 7 4 4 0 0 0 4 6 4 4 0 0 0 4-2 4 4 0 0 0 4 2 4 4 0 0 0 4-6 4 4 0 0 0-2-7 3 3 0 0 0-6-1 3 3 0 0 0-3-2Z"/></svg>TLP-R2S</h3><div class="video-window"><div class="video-window-bar"><button type="button" data-window="min" aria-label="Minimize video" title="Minimize">−</button><button type="button" data-window="max" aria-label="Maximize video" title="Maximize">□</button><button type="button" data-window="close" aria-label="Close video" title="Close">×</button></div><div class="video-window-media"><div class="project-placeholder" data-video="tlpr2s.mp4"><span aria-hidden="true">▶</span><small>Video coming soon</small></div></div><button type="button" class="video-reopen" data-window="restore">Restore video</button></div><p>An incremental learning framework that connects atmospheric reanalysis and radar observations to retrieve global rainfall and snowfall from passive microwave satellite measurements.</p><div class="project-topics">Incremental Learning · Earth Observation</div></article><article class="card project-card"><h3><svg class="site-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2ZM20 2v4m-2-2h4"/></svg>DREAM</h3><div class="video-window"><div class="video-window-bar"><button type="button" data-window="min" aria-label="Minimize video" title="Minimize">−</button><button type="button" data-window="max" aria-label="Maximize video" title="Maximize">□</button><button type="button" data-window="close" aria-label="Close video" title="Close">×</button></div><div class="video-window-media"><div class="project-placeholder" data-video="dream.mp4"><span aria-hidden="true">▶</span><small>Video coming soon</small></div></div><button type="button" class="video-reopen" data-window="restore">Restore video</button></div><p>An attention-based conditional diffusion model for stochastic rainfall super-resolution, designed to recover fine-scale precipitation structures and represent retrieval uncertainty.</p><div class="project-topics">Generative AI · Super-resolution</div></article><article class="card project-card"><h3><svg class="site-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16a4 4 0 1 1 1-8 6 6 0 0 1 11 1 3.5 3.5 0 1 1 2 7H5Zm3 3-1 2m6-2-1 2m6-2-1 2"/></svg>Global Precipitation Generation &amp; Reconstruction</h3><div class="video-window"><div class="video-window-bar"><button type="button" data-window="min" aria-label="Minimize video" title="Minimize">−</button><button type="button" data-window="max" aria-label="Maximize video" title="Maximize">□</button><button type="button" data-window="close" aria-label="Close video" title="Close">×</button></div><div class="video-window-media"><video controls="" playsinline="" preload="metadata"><source src="./reverse_diffusion_website.mp4" type="video/mp4"/></video></div><button type="button" class="video-reopen" data-window="restore">Restore video</button></div><p>Diffusion-based generation of global rainfall and snowfall fields, with atmospheric conditioning and reconstruction of missing satellite observations.</p><div class="project-topics">Diffusion Models · Inpainting</div></article><article class="card project-card"><h3><svg class="site-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M6 16l5-6 5 3 5-8m-5 0h5v5"/></svg>Physics-Guided Global Precipitation Forecasting</h3><div class="video-window"><div class="video-window-bar"><button type="button" data-window="min" aria-label="Minimize video" title="Minimize">−</button><button type="button" data-window="max" aria-label="Maximize video" title="Maximize">□</button><button type="button" data-window="close" aria-label="Close video" title="Close">×</button></div><div class="video-window-media"><div class="project-placeholder" data-video="physics_forecasting.mp4"><span aria-hidden="true">▶</span><small>Video coming soon</small></div></div><button type="button" class="video-reopen" data-window="restore">Restore video</button></div><p>Research on combining physical knowledge and spatiotemporal learning to forecast global rainfall and snowfall and capture evolving precipitation patterns.</p><div class="project-topics">Physics-guided AI · Forecasting</div></article><article class="card project-card"><h3><svg class="site-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20M4 6.5h16M4 17.5h16"/></svg>Climate Model Downscaling</h3><div class="video-window"><div class="video-window-bar"><button type="button" data-window="min" aria-label="Minimize video" title="Minimize">−</button><button type="button" data-window="max" aria-label="Maximize video" title="Maximize">□</button><button type="button" data-window="close" aria-label="Close video" title="Close">×</button></div><div class="video-window-media"><div class="project-placeholder" data-video="climate_downscaling.mp4"><span aria-hidden="true">▶</span><small>Video coming soon</small></div></div><button type="button" class="video-reopen" data-window="restore">Restore video</button></div><p>Exploring AI-based methods to translate coarse-resolution climate model outputs into finer-scale precipitation fields while preserving physically meaningful spatial patterns.</p><div class="project-topics">Climate AI · Downscaling</div></article><article class="card project-card"><h3><svg class="site-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 1v4m6-4v4M9 19v4m6-4v4M1 9h4m-4 6h4m14-6h4m-4 6h4"/></svg>Scalable AI &amp; Distributed Learning</h3><div class="video-window"><div class="video-window-bar"><button type="button" data-window="min" aria-label="Minimize video" title="Minimize">−</button><button type="button" data-window="max" aria-label="Maximize video" title="Maximize">□</button><button type="button" data-window="close" aria-label="Close video" title="Close">×</button></div><div class="video-window-media"><div class="project-placeholder" data-video="distributed_learning.mp4"><span aria-hidden="true">▶</span><small>Video coming soon</small></div></div><button type="button" class="video-reopen" data-window="restore">Restore video</button></div><p>Developing efficient scientific AI workflows using multi-GPU distributed training, mixed precision and high-performance computing for large-scale geospatial models.</p><div class="project-topics">Distributed Training · HPC</div></article></div></div></section>
 <!-- PRODUCTS -->
 <section class="content-section" hidden="" id="products">
 <div class="container">
@@ -2133,8 +2272,8 @@ html[data-theme="dark"] #data .daac-preview .dataset-doi-link { color: #aad4ff !
    host.replaceChildren(copy); viewer.showModal();
    if (copy.tagName === 'VIDEO') copy.play().catch(() => {});
  }
- document.querySelector('.home-results-grid').addEventListener('click', e => { const media = e.target.closest('video,img'); if(media) expand(media); });
- document.querySelector('.home-results-grid').addEventListener('keydown', e => { if(e.target.matches('video,img') && ['Enter',' '].includes(e.key)) { e.preventDefault(); expand(e.target); } });
+ document.querySelector('.home-results-grid').addEventListener('click', e => { const media = e.target.closest('video,img'); if(media && !media.closest('.video-window')) expand(media); });
+ document.querySelector('.home-results-grid').addEventListener('keydown', e => { if(!e.target.closest('.video-window') && e.target.matches('video,img') && ['Enter',' '].includes(e.key)) { e.preventDefault(); expand(e.target); } });
  document.getElementById('researchViewerClose').addEventListener('click', () => viewer.close());
  viewer.addEventListener('click', e => { if(e.target === viewer) viewer.close(); });
  viewer.addEventListener('close', () => { const copy = host.querySelector('video'); if(copy) { copy.pause(); if(original && original.tagName === 'VIDEO') { original.currentTime = copy.currentTime; if(!document.getElementById('home').hidden) original.play().catch(() => {}); } } host.replaceChildren(); original?.focus(); original = null; });
@@ -2167,5 +2306,13 @@ function ask(q){q=String(q||'').trim();if(!q)return;add(q,true);input.value='';a
 form.addEventListener('submit',e=>{e.preventDefault();ask(input.value);});
 document.querySelectorAll('.agent-chips button').forEach(b=>{b.type='button';b.addEventListener('click',()=>ask(b.textContent));});
 })();
-</script><script>(()=>{const panel=document.getElementById('ask-buddha'),toggle=document.getElementById('agentToggle');toggle.addEventListener('click',()=>{const closed=panel.classList.toggle('collapsed');toggle.textContent=closed?'+':'−';toggle.setAttribute('aria-expanded',String(!closed));toggle.setAttribute('aria-label',closed?'Expand chat':'Minimize chat');});})();</script><dialog id="manualPreview"><button aria-label="Close image" onclick="this.closest('dialog').close()">Close ×</button><img alt="Full manual cover" id="manualPreviewImage"/></dialog><script id="theme-switcher">(()=>{const root=document.documentElement,button=document.getElementById('themeToggle'),meta=document.querySelector('meta[name="theme-color"]');function apply(theme){root.dataset.theme=theme;const dark=theme==='dark';const label=dark?'Switch to light mode':'Switch to dark mode';button.setAttribute('aria-label',label);button.setAttribute('title',label);button.setAttribute('aria-pressed',String(dark));if(meta)meta.content=dark?'#111827':'#ffffff'}apply(root.dataset.theme||'light');button.addEventListener('click',()=>{const theme=root.dataset.theme==='dark'?'light':'dark';apply(theme);try{localStorage.setItem('portfolio-theme',theme)}catch(e){}})})();</script></body>
+</script><script>(()=>{const panel=document.getElementById('ask-buddha'),toggle=document.getElementById('agentToggle');toggle.addEventListener('click',()=>{const closed=panel.classList.toggle('collapsed');toggle.textContent=closed?'+':'−';toggle.setAttribute('aria-expanded',String(!closed));toggle.setAttribute('aria-label',closed?'Expand chat':'Minimize chat');});})();</script><dialog id="manualPreview"><button aria-label="Close image" onclick="this.closest('dialog').close()">Close ×</button><img alt="Full manual cover" id="manualPreviewImage"/></dialog><script id="theme-switcher">(()=>{const root=document.documentElement,button=document.getElementById('themeToggle'),meta=document.querySelector('meta[name="theme-color"]');function apply(theme){root.dataset.theme=theme;const dark=theme==='dark';const label=dark?'Switch to light mode':'Switch to dark mode';button.setAttribute('aria-label',label);button.setAttribute('title',label);button.setAttribute('aria-pressed',String(dark));if(meta)meta.content=dark?'#111827':'#ffffff'}apply(root.dataset.theme||'light');button.addEventListener('click',()=>{const theme=root.dataset.theme==='dark'?'light':'dark';apply(theme);try{localStorage.setItem('portfolio-theme',theme)}catch(e){}})})();</script><script>
+(()=>{const grid=document.querySelector('.home-results-grid');
+function stop(w){const v=w.querySelector('video');if(v)v.pause();const f=w.querySelector('iframe');if(f&&f.getAttribute('src')){f.dataset.savedSrc=f.getAttribute('src');f.removeAttribute('src');}}
+function restore(w){w.classList.remove('minimized','closed');const f=w.querySelector('iframe');if(f&&f.dataset.savedSrc){f.src=f.dataset.savedSrc;delete f.dataset.savedSrc;}}
+function unmax(w){w.classList.remove('maximized');w.querySelector('[data-window=max]').textContent='□';}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-window]');if(!b)return;const w=b.closest('.video-window');if(!w)return;switch(b.dataset.window){case 'min':unmax(w);if(w.classList.contains('minimized'))restore(w);else{w.classList.remove('closed');w.classList.add('minimized');stop(w);}break;case 'max':if(w.classList.contains('maximized'))unmax(w);else{document.querySelectorAll('.video-window.maximized').forEach(unmax);restore(w);w.classList.add('maximized');b.textContent='❐';}break;case 'close':unmax(w);w.classList.remove('minimized');w.classList.add('closed');stop(w);break;case 'restore':restore(w);break;}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.video-window.maximized').forEach(unmax);});})();
+</script>
+</body>
 </html>
