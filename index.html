@@ -1974,6 +1974,40 @@ html.video-window-overlay-open,html.video-window-overlay-open body{overflow:hidd
  :is(#home,#ongoing) .video-window.maximized{width:98vw!important;height:68dvh!important;inset:0!important;}
 }
 </style>
+<style id="contact-final-design">
+/* Contact-only design: no changes to the original homepage. */
+html:not([data-theme="dark"]) body:has(#contact:not([hidden])){
+ background:radial-gradient(ellipse at 0% 0%,#eaf2ff 0%,transparent 46%),radial-gradient(ellipse at 100% 0%,#e5f5f0 0%,transparent 46%),#f5f7fb!important;
+}
+#contact:not([hidden]){flex:1 0 auto;display:flex;align-items:center;justify-content:center;padding:clamp(32px,6vh,80px) 20px;background:transparent!important}
+#contact>.container{width:min(100%,760px);max-width:760px;margin:0 auto;padding:clamp(24px,5vw,54px);border:1px solid #c6d8e8;border-radius:24px;box-shadow:0 8px 24px #19334c0a,0 24px 64px #19334c10}
+html:not([data-theme="dark"]) #contact>.container{background:#fff}
+#contact h2{margin:0 0 12px;font-size:clamp(1.95rem,4vw,2.8rem);line-height:1.15;font-weight:780;letter-spacing:-.045em}
+#contact h2>.site-icon{display:block;width:54px;height:54px;padding:14px;margin:0 auto 17px;background:#e9f2fc;color:#28669e;border-radius:17px}
+#contact>.container>p:not(.contact-details){font-size:1rem;line-height:1.65;max-width:590px;margin:0 auto}
+html:not([data-theme="dark"]) #contact h2{color:#152c48}
+html:not([data-theme="dark"]) #contact>.container>p{color:#4c6279}
+#contact .contact-details{padding:18px 12px;margin:24px auto!important;line-height:2.15!important;border:1px solid #d6e2ef;border-radius:12px;font-size:1rem}
+html:not([data-theme="dark"]) #contact .contact-details{background:#f5f8fc;color:#415a73}
+#contact .contact-details a{font-weight:650;overflow-wrap:anywhere;text-underline-offset:3px}
+html:not([data-theme="dark"]) #contact .contact-details a,html:not([data-theme="dark"]) #contact .contact-details a .site-icon{color:#225a91}
+#contact .buttons{margin:0 0 24px;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px}
+#contact .buttons .btn{padding:11px 20px;font-size:.91rem;border-radius:9px;font-weight:650}
+html:not([data-theme="dark"]) #contact .buttons .btn-primary{background:#225a91!important;color:white!important;border-color:#225a91!important}
+html:not([data-theme="dark"]) #contact .buttons .btn-primary:hover{background:#16446e!important}
+html:not([data-theme="dark"]) #contact .buttons .btn-outline{background:#eff5fb!important;color:#285888!important;border-color:#c4d5e8!important}
+#contact>.container>p:last-child{font-size:.86rem;letter-spacing:.015em;padding-top:20px;border-top:1px solid #dbe5ef}
+html[data-theme="dark"] #contact>.container{background:#192334;border-color:#435a75;box-shadow:0 16px 55px #0005}
+html[data-theme="dark"] #contact h2>.site-icon{background:#253b55;color:#a9caff}
+html[data-theme="dark"] #contact .contact-details{background:#111e30;border-color:#435a75}
+html[data-theme="dark"] #contact>.container>p:last-child{border-color:#435a75}
+body:has(#contact:not([hidden])) :is(a,button):focus-visible{outline:2px solid #568bd1;outline-offset:3px}
+@media(max-width:480px){
+ #contact .contact-details{font-size:.88rem;padding:12px 8px}
+ #contact .buttons .btn{width:100%;justify-content:center}
+}
+</style>
+
 </head>
 <body>
 <!-- NAVIGATION -->
@@ -2063,12 +2097,12 @@ html.video-window-overlay-open,html.video-window-overlay-open body{overflow:hidd
 </figure></div>
 <div class="research-box"><figure class="home-video">
 <h3 class="home-video-title">DREAM: Ensemble convergence and pixelwise uncertainty</h3>
-<div class="video-window"><div class="video-window-bar"><button type="button" data-window="min" aria-label="Minimize video" title="Minimize">−</button><button type="button" data-window="max" aria-label="Maximize video" title="Maximize">□</button><button type="button" data-window="close" aria-label="Close video" title="Close">×</button></div><div class="video-window-media"><video class="dream-native-video" data-native-src="./dream_ensemble.mp4" data-youtube-id="4zy9AGsGKjA" aria-label="DREAM: Ensemble convergence and pixelwise uncertainty" controls muted autoplay loop playsinline preload="metadata"></video></div><button type="button" class="video-reopen" data-window="restore">Restore video</button></div>
+<div class="video-window"><div class="video-window-bar"><button type="button" data-window="min" aria-label="Minimize video" title="Minimize">−</button><button type="button" data-window="max" aria-label="Maximize video" title="Maximize">□</button><button type="button" data-window="close" aria-label="Close video" title="Close">×</button></div><div class="video-window-media"><video class="dream-native-video" data-native-src="./dream_ensemble.mp4" data-youtube-id="4zy9AGsGKjA" aria-label="DREAM: Ensemble convergence and pixelwise uncertainty" controls muted autoplay loop playsinline preload="auto"></video></div><button type="button" class="video-reopen" data-window="restore">Restore video</button></div>
 <figcaption class="home-video-caption">Impact of ensemble size on stochastic rainfall retrievals, ensemble standard deviation and CRPS. <a href="https://www.youtube.com/watch?v=4zy9AGsGKjA" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></figcaption>
 </figure></div>
 <div class="research-box"><figure class="home-video">
 <h3 class="home-video-title">DREAM: Predicted-noise statistics across diffusion timesteps</h3>
-<div class="video-window"><div class="video-window-bar"><button type="button" data-window="min" aria-label="Minimize video" title="Minimize">−</button><button type="button" data-window="max" aria-label="Maximize video" title="Maximize">□</button><button type="button" data-window="close" aria-label="Close video" title="Close">×</button></div><div class="video-window-media"><video class="dream-native-video" data-native-src="./dream_predicted_noise.mp4" data-youtube-id="FgJG3gQLc0Y" aria-label="DREAM: Predicted-noise statistics across diffusion timesteps" controls muted autoplay loop playsinline preload="metadata"></video></div><button type="button" class="video-reopen" data-window="restore">Restore video</button></div>
+<div class="video-window"><div class="video-window-bar"><button type="button" data-window="min" aria-label="Minimize video" title="Minimize">−</button><button type="button" data-window="max" aria-label="Maximize video" title="Maximize">□</button><button type="button" data-window="close" aria-label="Close video" title="Close">×</button></div><div class="video-window-media"><video class="dream-native-video" data-native-src="./dream_predicted_noise.mp4" data-youtube-id="FgJG3gQLc0Y" aria-label="DREAM: Predicted-noise statistics across diffusion timesteps" controls muted autoplay loop playsinline preload="auto"></video></div><button type="button" class="video-reopen" data-window="restore">Restore video</button></div>
 <figcaption class="home-video-caption">Evolution of predicted-noise variance and probability distributions across 1,000 reverse diffusion timesteps. <a href="https://www.youtube.com/watch?v=FgJG3gQLc0Y" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></figcaption>
 </figure></div>
 </div>
@@ -2309,13 +2343,22 @@ html.video-window-overlay-open,html.video-window-overlay-open body{overflow:hidd
           parent = parent.parentElement;
         }
       }
-      const homeVideo = document.getElementById('reverseDiffusionVideo');
-      if (page.id === 'home' && !homeVideo.closest('.video-window')?.matches('.minimized,.closed')) {
-        homeVideo.muted = true;
-        homeVideo.play().catch(() => {});
-      } else {
-        homeVideo.pause();
-      }
+      // Start all available native Home videos independently.
+      document.querySelectorAll('#home video').forEach(video => {
+        const collapsed = video.closest('.video-window')?.matches('.minimized,.closed');
+        if (page.id === 'home' && !collapsed) {
+          video.defaultMuted = true;
+          video.muted = true;
+          video.playsInline = true;
+          video.autoplay = true;
+          if (video.currentSrc || video.getAttribute('src') || video.querySelector('source')) {
+            video.play().catch(() => {});
+          }
+        } else {
+          video.autoplay = false;
+          video.pause();
+        }
+      });
       window.scrollTo(0,0);
       if (target !== page && id !== 'packages') requestAnimationFrame(() => target.scrollIntoView({block:'start'}));
     }
@@ -2480,68 +2523,60 @@ document.querySelectorAll('.agent-chips button').forEach(b=>{b.type='button';b.a
 <script id="dream-native-or-youtube">
 (()=>{
  const home=document.getElementById('home');
- const videos=Array.from(home.querySelectorAll('video[data-native-src]'));
- // Resolve the MP4 availability in parallel before assigning the one
- // permitted automatic YouTube playback to the first missing MP4.
- const results=videos.map(video=>new Promise(resolve=>{
-  let settled=false;
-  const finish=(native)=>{
-   if(settled)return;
-   settled=true; clearTimeout(timer); resolve({video,native});
-  };
-  const timer=setTimeout(()=>finish(false),15000);
-  video.addEventListener('loadedmetadata',()=>finish(true),{once:true});
-  video.addEventListener('error',()=>finish(false),{once:true});
-  video.defaultMuted=true;video.muted=true;
-  video.src=video.dataset.nativeSrc;
-  video.load();
-  video.play().catch(()=>{});
- }));
- function youtubeFallback(video,autoplay){
-  if(!video.isConnected)return;
-  const media=video.parentElement;
-  const win=media.closest('.video-window');
-  const id=video.dataset.youtubeId;
-  const frame=document.createElement('iframe');
-  frame.className='home-youtube';
-  frame.title=video.getAttribute('aria-label');
-  frame.referrerPolicy='strict-origin-when-cross-origin';
-  frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-  frame.allowFullscreen=true;
-  const url=new URL('https://www.youtube.com/embed/'+id);
-  url.searchParams.set('playsinline','1');url.searchParams.set('rel','0');
-  url.searchParams.set('loop','1');url.searchParams.set('playlist',id);
-  const load=(play)=>{
-   if(play){url.searchParams.set('autoplay','1');url.searchParams.set('mute','1');}
-   const src=url.href;
-   if(win.classList.contains('minimized')||win.classList.contains('closed'))frame.dataset.savedSrc=src;
-   else frame.src=src;
-  };
-  video.pause();media.replaceChildren(frame);
-  if(autoplay && 'IntersectionObserver' in window){
-   const observer=new IntersectionObserver(entries=>{
-    if(entries.some(e=>e.isIntersecting&&e.intersectionRatio>=0.51)){
-     observer.disconnect();load(true);
-    }
-   },{threshold:0.51});
-   observer.observe(media);
-  }else load(false);
+ const videos=[...home.querySelectorAll('video[data-native-src]')];
+ let automaticYoutubeAssigned=false;
+ const active=video=>!home.hidden&&!video.closest('.video-window')?.matches('.minimized,.closed');
+ function tryPlay(video){
+   if(!active(video))return;
+   video.defaultMuted=true;video.muted=true;video.playsInline=true;
+   video.autoplay=true;video.loop=true;
+   video.play().catch(()=>{}); // Controls remain usable if browser blocks autoplay.
  }
- Promise.all(results).then(entries=>{
-  let automaticYoutubeAssigned=false;
-  for(const {video,native} of entries){
-   if(!native){
-    youtubeFallback(video,!automaticYoutubeAssigned);
-    automaticYoutubeAssigned=true;
-   }else{
-    // Handle an MP4 that loaded metadata but later fails to decode/play.
-    video.addEventListener('error',()=>{
-     youtubeFallback(video,!automaticYoutubeAssigned);
-     automaticYoutubeAssigned=true;
-    },{once:true});
-   }
-  }
- });
+ function youtubeFallback(video){
+   if(!video.isConnected || video.dataset.fallback==='1')return;
+   video.dataset.fallback='1';
+   const media=video.parentElement,win=media.closest('.video-window'),id=video.dataset.youtubeId;
+   const frame=document.createElement('iframe');
+   frame.className='home-youtube';
+   frame.title=video.getAttribute('aria-label');
+   frame.referrerPolicy='strict-origin-when-cross-origin';
+   frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+   frame.allowFullscreen=true;
+   const url=new URL('https://www.youtube.com/embed/'+id);
+   url.searchParams.set('playsinline','1');url.searchParams.set('rel','0');
+   url.searchParams.set('loop','1');url.searchParams.set('playlist',id);
+   url.searchParams.set('mute','1');
+   // YouTube only permits one autoplay embed at a time.
+   // Host at least one of the two DREAM MP4s for simultaneous autoplay.
+   const automatic=!automaticYoutubeAssigned && 'IntersectionObserver' in window;
+   if(automatic)automaticYoutubeAssigned=true;
+   const load=play=>{
+     url.searchParams.set('autoplay',play?'1':'0');
+     if(win.matches('.minimized,.closed'))frame.dataset.savedSrc=url.href;
+     else frame.src=url.href;
+   };
+   video.pause();media.replaceChildren(frame);
+   if(automatic){
+     const observer=new IntersectionObserver(entries=>{
+       if(!home.hidden && !win.matches('.minimized,.closed') &&
+          entries.some(e=>e.isIntersecting&&e.intersectionRatio>0.5)){
+         observer.disconnect();load(true);
+       }
+     },{threshold:[0.51]});
+     // Show the manual player even before it becomes sufficiently visible.
+     // The single permitted automatic player starts when it enters view.
+     load(false);observer.observe(media);
+   }else load(false);
+ }
+ for(const video of videos){
+   video.defaultMuted=true;video.muted=true;video.playsInline=true;
+   video.autoplay=active(video);video.loop=true;video.preload='auto';
+   video.addEventListener('error',()=>youtubeFallback(video),{once:true});
+   video.addEventListener('canplay',()=>tryPlay(video),{once:true});
+   video.src=video.dataset.nativeSrc;
+   video.load();
+   tryPlay(video);
+ }
 })();
 </script>
 </body>
